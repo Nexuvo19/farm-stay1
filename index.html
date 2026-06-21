@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FarmNest — Premium Farm Stay Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --forest:#1B5E20;
+    --green:#4CAF50;
+    --light-green:#A5D6A7;
+    --olive:#7A8450;
+    --earth:#8D6E63;
+    --warm:#BCAAA4;
+    --beige:#F5F5DC;
+    --cream:#FAF8EF;
+    --white:#FFFFFF;
+    --ink:#1F2A24;
+    --muted:#6B7A6E;
+    --line:rgba(27,94,32,0.12);
+    --shadow:0 10px 30px rgba(27,94,32,0.08);
+    --shadow-lg:0 20px 60px rgba(27,94,32,0.15);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--forest);font-weight:700}
+  h2{font-size:2.2rem;margin-bottom:.5rem}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  .section-head{text-align:center;margin-bottom:48px}
+  .section-head p{color:var(--muted);max-width:600px;margin:8px auto 0}
+  .eyebrow{display:inline-block;color:var(--green);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.75rem;margin-bottom:8px}
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1240px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:800;font-size:1.4rem;color:var(--forest)}
+  .logo i{background:var(--forest);color:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1rem}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;transition:.2s}
+  .nav ul a:hover{color:var(--green)}
+  .nav-cta{display:flex;gap:10px}
+  .btn{border:none;cursor:pointer;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.9rem;transition:.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-ghost{background:transparent;color:var(--forest)}
+  .btn-ghost:hover{background:var(--beige)}
+  .btn-primary{background:var(--forest);color:#fff}
+  .btn-primary:hover{background:#0e3d12;transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-outline{background:transparent;border:1.5px solid var(--forest);color:var(--forest)}
+  .btn-outline:hover{background:var(--forest);color:#fff}
+  .hamburger{display:none;background:none;border:none;font-size:1.4rem;color:var(--forest);cursor:pointer}
+  /* HERO */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80') center/cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(27,94,32,.75),rgba(27,94,32,.25) 60%,rgba(0,0,0,.2));z-index:-1}
+  .hero-content{max-width:760px;padding:60px 0}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin-bottom:18px}
+  .hero p{font-size:1.15rem;opacity:.95;max-width:560px;margin-bottom:36px}
+  .search-box{background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:10px;box-shadow:var(--shadow-lg);align-items:end}
+  .search-field{padding:8px 14px;border-radius:12px;transition:.2s}
+  .search-field:hover{background:var(--beige)}
+  .search-field label{display:block;font-size:.7rem;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+  .search-field input,.search-field select{border:none;background:transparent;width:100%;outline:none;font-size:.95rem;color:var(--ink)}
+  .search-box .btn-primary{height:54px;padding:0 26px;border-radius:14px}
+  /* CARDS GRID */
+  .grid{display:grid;gap:26px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .farm-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;border:1px solid var(--line)}
+  .farm-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .farm-card .img{height:220px;background-size:cover;background-position:center;position:relative}
+  .badge{position:absolute;top:14px;left:14px;background:rgba(76,175,80,.95);color:#fff;font-size:.72rem;font-weight:600;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+  .heart{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--earth);cursor:pointer}
+  .farm-body{padding:20px}
+  .farm-body h3{font-size:1.25rem;margin-bottom:4px}
+  .farm-loc{color:var(--muted);font-size:.88rem;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .farm-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .price{color:var(--forest);font-weight:700;font-size:1.15rem}
+  .price small{color:var(--muted);font-weight:400;font-size:.8rem}
+  .stars{color:#f4a934;font-size:.85rem}
+  .stars span{color:var(--muted);margin-left:4px}
+  /* FILTER */
+  .search-layout{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start}
+  .filter-panel{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:sticky;top:100px}
+  .filter-panel h4{margin-bottom:14px;font-size:1rem;color:var(--forest)}
+  .filter-group{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .filter-group:last-child{border:none}
+  .filter-group input[type=text],.filter-group input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;font-family:inherit}
+  .check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.9rem;color:var(--muted);cursor:pointer}
+  .check input{accent-color:var(--forest)}
+  .range{width:100%;accent-color:var(--green)}
+  /* FARM DETAILS */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px;border-radius:var(--radius);overflow:hidden;margin-bottom:30px}
+  .gallery div{background-size:cover;background-position:center}
+  .gallery div:first-child{grid-row:span 2}
+  .details-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+  .amenities{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+  .amenity{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:.95rem}
+  .amenity i{color:var(--green);width:24px}
+  .booking-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-lg);position:sticky;top:100px;border:1px solid var(--line)}
+  .booking-card .price-row{display:flex;justify-content:space-between;margin:10px 0;color:var(--muted)}
+  .booking-card .total{font-weight:700;color:var(--ink);font-size:1.1rem;padding-top:12px;border-top:1px solid var(--line)}
+  .booking-card .btn{width:100%;justify-content:center;margin-top:14px}
+  /* CALENDAR */
+  .cal{background:var(--beige);border-radius:14px;padding:16px;margin-top:16px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .cal-grid div{text-align:center;padding:8px 0;border-radius:8px;font-size:.85rem;background:#fff}
+  .cal-grid .booked{background:#e0e0e0;color:#999;text-decoration:line-through}
+  .cal-grid .sel{background:var(--forest);color:#fff;font-weight:600}
+  .cal-grid .head{background:transparent;font-weight:700;color:var(--forest)}
+  .mapbox{height:240px;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200') center/cover;border-radius:var(--radius);position:relative;margin-top:20px;display:grid;place-items:center}
+  .map-pin{background:#fff;padding:12px 18px;border-radius:999px;font-weight:600;color:var(--forest);box-shadow:var(--shadow-lg)}
+  .map-pin i{color:#e53935;margin-right:6px}
+  /* BOOKING FLOW */
+  .stepper{display:flex;justify-content:space-between;background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:30px;flex-wrap:wrap;gap:10px}
+  .step{flex:1;text-align:center;min-width:120px;position:relative}
+  .step .circle{width:44px;height:44px;border-radius:50%;background:var(--beige);color:var(--muted);display:grid;place-items:center;margin:0 auto 8px;font-weight:700;border:2px solid transparent}
+  .step.active .circle{background:var(--forest);color:#fff}
+  .step.done .circle{background:var(--green);color:#fff}
+  .step p{font-size:.85rem;color:var(--muted);font-weight:500}
+  .step.active p{color:var(--forest);font-weight:600}
+  .checkout{display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+  .checkout-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .checkout-card h3{margin-bottom:18px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .field{display:flex;flex-direction:column}
+  .field label{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .field input{padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;outline:none}
+  .field input:focus{border-color:var(--green)}
+  .summary-row{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted)}
+  .summary-row.total{border-top:1px solid var(--line);margin-top:12px;padding-top:14px;color:var(--ink);font-weight:700;font-size:1.1rem}
+  /* PAYMENT */
+  .pay-methods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+  .pay{background:#fff;border:2px solid var(--line);padding:18px 12px;border-radius:14px;text-align:center;cursor:pointer;transition:.2s}
+  .pay i{font-size:1.5rem;color:var(--forest);margin-bottom:8px;display:block}
+  .pay p{font-size:.85rem;font-weight:600}
+  .pay.active{border-color:var(--green);background:#F1F8E9}
+  /* REVIEWS */
+  .review-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .review-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .avatar{width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center}
+  .review-head h4{font-size:1rem;color:var(--ink);font-family:'Inter'}
+  .review-head p{font-size:.8rem;color:var(--muted)}
+  .review-imgs{display:flex;gap:8px;margin-top:12px}
+  .review-imgs div{width:70px;height:70px;border-radius:10px;background-size:cover;background-position:center}
+  /* DASHBOARDS */
+  .dash{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:240px 1fr;min-height:520px}
+  .dash-side{background:var(--forest);color:#fff;padding:28px 20px}
+  .dash-side h4{color:#fff;font-size:1rem;margin-bottom:20px;opacity:.8;font-family:'Inter';font-weight:500;letter-spacing:1px;text-transform:uppercase}
+  .dash-side ul{list-style:none}
+  .dash-side li{padding:12px 14px;border-radius:10px;margin-bottom:4px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:.95rem;transition:.2s}
+  .dash-side li:hover,.dash-side li.active{background:rgba(255,255,255,.12)}
+  .dash-side li i{width:18px}
+  .dash-main{padding:30px}
+  .dash-main h3{margin-bottom:20px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:linear-gradient(135deg,#fff,var(--cream));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat .label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .stat .num{font-size:1.7rem;font-weight:700;color:var(--forest);margin:6px 0;font-family:'Playfair Display'}
+  .stat .delta{font-size:.8rem;color:var(--green);font-weight:600}
+  .stat .delta.down{color:#c62828}
+  .table-wrap{background:var(--cream);border-radius:14px;padding:18px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{text-align:left;padding:12px;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+  td{padding:14px 12px;border-bottom:1px solid var(--line)}
+  .pill{padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+  .pill.green{background:#E8F5E9;color:var(--forest)}
+  .pill.amber{background:#FFF3E0;color:#E65100}
+  .pill.red{background:#FFEBEE;color:#c62828}
+  /* CHART */
+  .chart-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .chart-card h4{margin-bottom:14px;font-family:'Inter';color:var(--ink);font-size:1rem;font-weight:600}
+  .bars{display:flex;align-items:end;gap:10px;height:180px;padding-top:10px;border-bottom:1px solid var(--line)}
+  .bars div{flex:1;background:linear-gradient(180deg,var(--green),var(--forest));border-radius:8px 8px 0 0;position:relative;transition:.3s}
+  .bars div:hover{transform:scaleY(1.04)}
+  .bars-x{display:flex;gap:10px;margin-top:8px}
+  .bars-x span{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+  .donut{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--forest) 0 45%,var(--green) 45% 75%,var(--earth) 75% 90%,var(--warm) 90% 100%);position:relative;margin:0 auto}
+  .donut::after{content:"4.8";position:absolute;inset:30px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:var(--forest);font-family:'Playfair Display'}
+  .legend{display:flex;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  /* NOTIFICATIONS */
+  .notif{display:flex;gap:14px;background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);border-left:4px solid var(--green);align-items:center}
+  .notif.warn{border-color:#FFA000}
+  .notif.err{border-color:#c62828}
+  .notif .icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#E8F5E9;color:var(--forest);font-size:1.1rem}
+  .notif.warn .icon{background:#FFF3E0;color:#E65100}
+  .notif.err .icon{background:#FFEBEE;color:#c62828}
+  .notif h4{font-family:'Inter';font-size:.98rem;color:var(--ink);margin-bottom:2px}
+  .notif p{font-size:.85rem;color:var(--muted)}
+  .notif small{margin-left:auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
+  /* EXPERIENCES */
+  .exp-card{position:relative;height:300px;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+  .exp-card .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:.5s}
+  .exp-card:hover .img{transform:scale(1.06)}
+  .exp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75))}
+  .exp-card .info{position:absolute;left:20px;bottom:20px;right:20px;color:#fff;z-index:2}
+  .exp-card .info h3{color:#fff;font-size:1.4rem;margin-bottom:4px}
+  .exp-card .info p{font-size:.85rem;opacity:.9}
+  /* HOSTS / CTA */
+  .cta{background:linear-gradient(120deg,var(--forest),#2E7D32);color:#fff;border-radius:24px;padding:60px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+  .cta h2{color:#fff;font-size:2.2rem;margin-bottom:14px}
+  .cta p{opacity:.9;margin-bottom:24px}
+  .cta .btn-white{background:#fff;color:var(--forest)}
+  .cta .img{height:280px;border-radius:18px;background:url('https://images.unsplash.com/photo-1500076656116-558758c991c1?w=900') center/cover}
+  /* FOOTER */
+  footer{background:#0F2A12;color:#cdd6cf;padding:60px 0 30px;margin-top:60px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer h4{color:#fff;font-family:'Inter';font-size:1rem;margin-bottom:18px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:10px;font-size:.9rem}
+  footer a{color:#cdd6cf;text-decoration:none;transition:.2s}
+  footer a:hover{color:var(--light-green)}
+  .socials{display:flex;gap:10px;margin-top:14px}
+  .socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff}
+  .socials a:hover{background:var(--green)}
+  .copy{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:.85rem;color:#9aa89e}
+  /* RESPONSIVE */
+  @media(max-width:980px){
+    .nav ul,.nav-cta{display:none}
+    .hamburger{display:block}
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+    .search-box{grid-template-columns:1fr 1fr}
+    .search-layout,.details-layout,.checkout,.cta,.foot-grid{grid-template-columns:1fr}
+    .dash{grid-template-columns:1fr}
+    .dash-side{display:flex;overflow-x:auto;gap:8px;padding:14px}
+    .dash-side ul{display:flex;gap:6px}
+    .dash-side h4{display:none}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .pay-methods{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px}
+    .gallery div:first-child{grid-row:span 1;grid-column:span 2}
+    .cta{padding:40px 24px}
+  }
+  @media(max-width:560px){
+    .grid-3,.grid-4,.grid-2{grid-template-columns:1fr}
+    h2{font-size:1.7rem}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo"><i class="fa-solid fa-leaf"></i> FarmNest</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#farms">Farm Stays</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#hosts">Hosts</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost">Login</button>
+      <button class="btn btn-primary">Register</button>
+    </div>
+    <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <span class="eyebrow" style="color:#A5D6A7">Welcome to FarmNest</span>
+    <h1>Experience Nature<br/>Like Never Before</h1>
+    <p>Discover authentic farm stays, organic living, and unforgettable countryside experiences across 200+ handpicked properties.</p>
+    <div class="search-box">
+      <div class="search-field">
+        <label><i class="fa-solid fa-location-dot"></i> Location</label>
+        <input type="text" placeholder="Where to?" value="Coorg, Karnataka"/>
+      </div>
+      <div class="search-field">
+        <label><i class="fa-regular fa-calendar"></i> Check-in</label>
+        <input type="date" value="2026-07-12"/>
+      </div>
+      <div class="search-field">
+        <label><i class="fa-regular fa-calendar"></i> Check-out</label>
+        <input type="date" value="2026-07-15"/>
+      </div>
+      <div class="search-field">
+        <label><i class="fa-solid fa-user-group"></i> Guests</label>
+        <select><option>2 Adults</option><option>3 Adults</option><option>Family of 4</option></select>
+      </div>
+      <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </div>
+  </div>
+</header>
+<!-- FEATURED -->
+<section id="farms">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Handpicked</span>
+      <h2>Featured Farm Stays</h2>
+      <p>Curated countryside escapes celebrating sustainable agriculture, slow living, and warm hospitality.</p>
+    </div>
+    <div class="grid grid-3" id="featured"></div>
+  </div>
+</section>
+<!-- EXPERIENCES -->
+<section id="experiences" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Live the land</span>
+      <h2>Authentic Farm Experiences</h2>
+      <p>From sunrise milking to vineyard dinners — immerse yourself in rural rhythms.</p>
+    </div>
+    <div class="grid grid-4" id="experiencesGrid"></div>
+  </div>
+</section>
+<!-- SEARCH + FILTERS -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Find your stay</span>
+      <h2>Search & Filter</h2>
+      <p>Refine by location, budget, activities and amenities to match your perfect retreat.</p>
+    </div>
+    <div class="search-layout">
+      <aside class="filter-panel">
+        <h4>Filters</h4>
+        <div class="filter-group">
+          <label style="font-size:.8rem;color:var(--muted);font-weight:600">Location</label>
+          <input type="text" placeholder="City, region…" value="Western Ghats" style="margin-top:6px"/>
+        </div>
+        <div class="filter-group">
+          <label style="font-size:.8rem;color:var(--muted);font-weight:600">Dates</label>
+          <input type="date" style="margin-top:6px"/>
+          <input type="date" style="margin-top:8px"/>
+        </div>
+        <div class="filter-group">
+          <h4>Budget (per night)</h4>
+          <input type="range" min="500" max="20000" value="8000" class="range"/>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px"><span>₹500</span><span>₹20,000</span></div>
+        </div>
+        <div class="filter-group">
+          <h4>Amenities</h4>
+          <label class="check"><input type="checkbox" checked> Wi-Fi</label>
+          <label class="check"><input type="checkbox" checked> Organic meals</label>
+          <label class="check"><input type="checkbox"> Pet friendly</label>
+          <label class="check"><input type="checkbox"> Pool</label>
+          <label class="check"><input type="checkbox"> Bonfire</label>
+        </div>
+        <div class="filter-group">
+          <h4>Ratings</h4>
+          <label class="check"><input type="radio" name="r" checked> 4.5 & above</label>
+          <label class="check"><input type="radio" name="r"> 4.0 & above</label>
+          <label class="check"><input type="radio" name="r"> 3.5 & above</label>
+        </div>
+        <div class="filter-group">
+          <h4>Farm Activities</h4>
+          <label class="check"><input type="checkbox" checked> Organic farming</label>
+          <label class="check"><input type="checkbox"> Horse riding</label>
+          <label class="check"><input type="checkbox" checked> Cattle care</label>
+          <label class="check"><input type="checkbox"> Vineyard tour</label>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center">Apply Filters</button>
+      </aside>
+      <div class="grid grid-2" id="searchResults"></div>
+    </div>
+  </div>
+</section>
+<!-- FARM DETAILS -->
+<section style="background:var(--beige)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Inside the property</span>
+      <h2>Greenleaf Organic Farmhouse</h2>
+      <p>Sakleshpur, Karnataka · 4.9 (286 reviews) · Hosted by Anand & Meera</p>
+    </div>
+    <div class="gallery">
+      <div style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800')"></div>
+    </div>
+    <div class="details-layout">
+      <div>
+        <h3 style="margin-bottom:8px">A working coffee estate with 4 cottages</h3>
+        <p style="color:var(--muted)">Wake up to misty plantations, pluck your own coffee cherries, and dine on farm-to-table organic meals. Set across 22 acres of biodiverse land in the Western Ghats, Greenleaf blends sustainable farming with quiet luxury.</p>
+        <h3 style="margin-top:30px;font-size:1.3rem">Amenities</h3>
+        <div class="amenities">
+          <div class="amenity"><i class="fa-solid fa-wifi"></i> Free High-Speed Wi-Fi</div>
+          <div class="amenity"><i class="fa-solid fa-mug-hot"></i> Organic Breakfast Included</div>
+          <div class="amenity"><i class="fa-solid fa-fire"></i> Bonfire Nights</div>
+          <div class="amenity"><i class="fa-solid fa-water-ladder"></i> Natural Spring Pool</div>
+          <div class="amenity"><i class="fa-solid fa-tree"></i> Plantation Walks</div>
+          <div class="amenity"><i class="fa-solid fa-paw"></i> Pet Friendly</div>
+        </div>
+        <h3 style="margin-top:20px;font-size:1.3rem">Activities</h3>
+        <p style="color:var(--muted);margin-top:6px">Coffee picking · Cattle feeding · Pottery workshop · Sunrise trek · Star gazing · Cooking class</p>
+        <h3 style="margin-top:24px;font-size:1.3rem">Policies</h3>
+        <p style="color:var(--muted);margin-top:6px">Check-in 1:00 PM · Check-out 11:00 AM · Free cancellation up to 7 days before · No smoking indoors</p>
+        <div class="mapbox">
+          <div class="map-pin"><i class="fa-solid fa-location-dot"></i> Sakleshpur, KA</div>
+        </div>
+      </div>
+      <aside>
+        <div class="booking-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div><span style="font-size:1.6rem;font-weight:700;color:var(--forest);font-family:'Playfair Display'">₹6,400</span> <small style="color:var(--muted)">/ night</small></div>
+            <div class="stars">★ 4.9 <span>(286)</span></div>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1fr 1fr">
+              <div style="padding:12px;border-right:1px solid var(--line)"><label style="font-size:.7rem;color:var(--muted);font-weight:700">CHECK-IN</label><div>12 Jul 2026</div></div>
+              <div style="padding:12px"><label style="font-size:.7rem;color:var(--muted);font-weight:700">CHECK-OUT</label><div>15 Jul 2026</div></div>
+            </div>
+            <div style="padding:12px;border-top:1px solid var(--line)"><label style="font-size:.7rem;color:var(--muted);font-weight:700">GUESTS</label><div>2 Adults · 1 Child</div></div>
+          </div>
+          <div class="price-row" style="margin-top:14px"><span>₹6,400 × 3 nights</span><span>₹19,200</span></div>
+          <div class="price-row"><span>Service fee</span><span>₹950</span></div>
+          <div class="price-row"><span>Taxes</span><span>₹1,720</span></div>
+          <div class="price-row total"><span>Total</span><span>₹21,870</span></div>
+          <button class="btn btn-primary">Book Now</button>
+          <button class="btn btn-outline" style="margin-top:8px"><i class="fa-regular fa-heart"></i> Save</button>
+          <div class="cal">
+            <strong style="color:var(--forest);font-size:.9rem">July 2026</strong>
+            <div class="cal-grid">
+              <div class="head">S</div><div class="head">M</div><div class="head">T</div><div class="head">W</div><div class="head">T</div><div class="head">F</div><div class="head">S</div>
+              <div></div><div></div><div></div><div>1</div><div>2</div><div class="booked">3</div><div class="booked">4</div>
+              <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+              <div class="sel">12</div><div class="sel">13</div><div class="sel">14</div><div>15</div><div>16</div><div class="booked">17</div><div class="booked">18</div>
+              <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- BOOKING FLOW -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Seamless booking</span>
+      <h2>How Booking Works</h2>
+      <p>Six guided steps from discovery to a confirmed countryside escape.</p>
+    </div>
+    <div class="stepper">
+      <div class="step done"><div class="circle"><i class="fa-solid fa-magnifying-glass"></i></div><p>Search Farm</p></div>
+      <div class="step done"><div class="circle"><i class="fa-solid fa-house"></i></div><p>Select Farm</p></div>
+      <div class="step done"><div class="circle"><i class="fa-solid fa-user-group"></i></div><p>Enter Guests</p></div>
+      <div class="step active"><div class="circle">4</div><p>Confirm Booking</p></div>
+      <div class="step"><div class="circle">5</div><p>Payment</p></div>
+      <div class="step"><div class="circle">6</div><p>Confirmation</p></div>
+    </div>
+    <div class="checkout">
+      <div class="checkout-card">
+        <h3>Confirm your booking</h3>
+        <div class="form-row">
+          <div class="field"><label>Full Name</label><input type="text" value="Aarav Sharma"/></div>
+          <div class="field"><label>Email</label><input type="email" value="aarav@farmnest.app"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Mobile</label><input type="tel" value="+91 98765 43210"/></div>
+          <div class="field"><label>Guests</label><input type="text" value="2 Adults · 1 Child"/></div>
+        </div>
+        <div class="field" style="margin-bottom:14px"><label>Special requests</label><input type="text" placeholder="Anniversary cake, vegan meals…"/></div>
+        <h3 style="margin-top:24px">Payment Method</h3>
+        <div class="pay-methods">
+          <div class="pay active"><i class="fa-regular fa-credit-card"></i><p>Credit Card</p></div>
+          <div class="pay"><i class="fa-solid fa-money-check"></i><p>Debit Card</p></div>
+          <div class="pay"><i class="fa-solid fa-mobile-screen"></i><p>UPI</p></div>
+          <div class="pay"><i class="fa-solid fa-building-columns"></i><p>Net Banking</p></div>
+          <div class="pay"><i class="fa-solid fa-wallet"></i><p>Wallet</p></div>
+        </div>
+        <div class="form-row">
+          <div class="field" style="grid-column:span 2"><label>Card Number</label><input type="text" value="4242 4242 4242 4242"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Expiry</label><input type="text" value="08/29"/></div>
+          <div class="field"><label>CVV</label><input type="password" value="123"/></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center">Pay ₹21,870 Securely</button>
+      </div>
+      <aside class="checkout-card" style="background:var(--beige)">
+        <h3>Booking Summary</h3>
+        <div style="display:flex;gap:14px;margin:12px 0 18px">
+          <div style="width:90px;height:90px;border-radius:12px;background:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400') center/cover"></div>
+          <div>
+            <strong>Greenleaf Organic Farmhouse</strong>
+            <p style="font-size:.85rem;color:var(--muted)">Sakleshpur, Karnataka</p>
+            <p style="font-size:.8rem;color:var(--muted);margin-top:4px">12 Jul → 15 Jul · 3 nights</p>
+          </div>
+        </div>
+        <div class="summary-row"><span>Stay (3 nights)</span><span>₹19,200</span></div>
+        <div class="summary-row"><span>Service fee</span><span>₹950</span></div>
+        <div class="summary-row"><span>Taxes & GST</span><span>₹1,720</span></div>
+        <div class="summary-row total"><span>Total</span><span>₹21,870</span></div>
+        <p style="font-size:.8rem;color:var(--muted);margin-top:14px"><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Free cancellation until 5 July 2026</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- REVIEWS -->
+<section style="background:var(--beige)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Loved by guests</span>
+      <h2>Reviews & Ratings</h2>
+      <p>4.8 average across 12,400+ verified stays.</p>
+    </div>
+    <div class="grid grid-3" id="reviews"></div>
+  </div>
+</section>
+<!-- USER DASHBOARD -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Your account</span>
+      <h2>Guest Dashboard</h2>
+      <p>Manage bookings, saved farms and reviews from one calm place.</p>
+    </div>
+    <div class="dash">
+      <aside class="dash-side">
+        <h4>Menu</h4>
+        <ul>
+          <li class="active"><i class="fa-solid fa-suitcase"></i> My Bookings</li>
+          <li><i class="fa-regular fa-heart"></i> Saved Farms</li>
+          <li><i class="fa-regular fa-star"></i> Reviews</li>
+          <li><i class="fa-regular fa-bell"></i> Notifications</li>
+          <li><i class="fa-regular fa-user"></i> Profile</li>
+        </ul>
+      </aside>
+      <div class="dash-main">
+        <h3>My Bookings</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="label">Upcoming</div><div class="num">2</div><div class="delta">Next in 21 days</div></div>
+          <div class="stat"><div class="label">Completed</div><div class="num">14</div><div class="delta">+3 this year</div></div>
+          <div class="stat"><div class="label">Saved Farms</div><div class="num">9</div><div class="delta">2 new</div></div>
+          <div class="stat"><div class="label">Reward Points</div><div class="num">1,240</div><div class="delta">Gold tier</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Farm</th><th>Location</th><th>Dates</th><th>Guests</th><th>Status</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Greenleaf Organic</td><td>Sakleshpur</td><td>12–15 Jul</td><td>3</td><td><span class="pill green">Confirmed</span></td><td>₹21,870</td></tr>
+              <tr><td>Sunrise Vineyard</td><td>Nashik</td><td>02–04 Aug</td><td>2</td><td><span class="pill amber">Pending</span></td><td>₹14,200</td></tr>
+              <tr><td>Honeycomb Hills</td><td>Coorg</td><td>10–13 Mar</td><td>4</td><td><span class="pill green">Completed</span></td><td>₹32,500</td></tr>
+              <tr><td>Cattle Creek</td><td>Wayanad</td><td>22–24 Jan</td><td>2</td><td><span class="pill red">Cancelled</span></td><td>₹—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- HOST DASHBOARD -->
+<section id="hosts" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">For property owners</span>
+      <h2>Host Dashboard</h2>
+      <p>List, manage and grow your farm stay business with powerful insights.</p>
+    </div>
+    <div class="dash">
+      <aside class="dash-side">
+        <h4>Host Tools</h4>
+        <ul>
+          <li class="active"><i class="fa-solid fa-chart-line"></i> Overview</li>
+          <li><i class="fa-solid fa-plus"></i> Add Farm</li>
+          <li><i class="fa-regular fa-pen-to-square"></i> Edit Farm</li>
+          <li><i class="fa-regular fa-calendar"></i> Manage Availability</li>
+          <li><i class="fa-solid fa-envelope-open-text"></i> Booking Requests</li>
+          <li><i class="fa-solid fa-indian-rupee-sign"></i> Revenue</li>
+        </ul>
+      </aside>
+      <div class="dash-main">
+        <h3>Revenue Overview</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="label">This month</div><div class="num">₹2.4L</div><div class="delta">+18% MoM</div></div>
+          <div class="stat"><div class="label">Bookings</div><div class="num">42</div><div class="delta">+6 this week</div></div>
+          <div class="stat"><div class="label">Occupancy</div><div class="num">76%</div><div class="delta">+4%</div></div>
+          <div class="stat"><div class="label">Avg. Rating</div><div class="num">4.8</div><div class="delta">★★★★★</div></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:8px">
+          <div class="chart-card">
+            <h4>Monthly Revenue (₹k)</h4>
+            <div class="bars">
+              <div style="height:40%"></div><div style="height:60%"></div><div style="height:55%"></div><div style="height:75%"></div><div style="height:65%"></div><div style="height:90%"></div><div style="height:80%"></div>
+            </div>
+            <div class="bars-x"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+          </div>
+          <div class="chart-card">
+            <h4>Booking Requests</h4>
+            <div class="table-wrap" style="background:transparent;padding:0">
+              <table>
+                <thead><tr><th>Guest</th><th>Dates</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Riya Mehta</td><td>14–16 Jul</td><td><span class="pill amber">Pending</span></td></tr>
+                  <tr><td>Karan Singh</td><td>20–22 Jul</td><td><span class="pill green">Approved</span></td></tr>
+                  <tr><td>Ishita Roy</td><td>28–30 Jul</td><td><span class="pill amber">Pending</span></td></tr>
+                  <tr><td>Vikram J.</td><td>02–04 Aug</td><td><span class="pill green">Approved</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ADMIN DASHBOARD -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Platform control</span>
+      <h2>Admin Dashboard</h2>
+      <p>Monitor users, listings, bookings and platform health.</p>
+    </div>
+    <div class="dash">
+      <aside class="dash-side">
+        <h4>Admin</h4>
+        <ul>
+          <li class="active"><i class="fa-solid fa-gauge-high"></i> Overview</li>
+          <li><i class="fa-solid fa-users"></i> User Management</li>
+          <li><i class="fa-solid fa-list"></i> Listings</li>
+          <li><i class="fa-solid fa-calendar-check"></i> Bookings</li>
+          <li><i class="fa-solid fa-chart-pie"></i> Revenue Analytics</li>
+          <li><i class="fa-solid fa-file-lines"></i> Reports</li>
+        </ul>
+      </aside>
+      <div class="dash-main">
+        <h3>Platform Analytics</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="label">Total Users</div><div class="num">48,210</div><div class="delta">+1,204 this month</div></div>
+          <div class="stat"><div class="label">Active Hosts</div><div class="num">1,860</div><div class="delta">+72</div></div>
+          <div class="stat"><div class="label">Listings</div><div class="num">3,420</div><div class="delta">+96</div></div>
+          <div class="stat"><div class="label">GMV (₹Cr)</div><div class="num">12.8</div><div class="delta">+22% YoY</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="chart-card">
+            <h4>Bookings Trend (last 8 weeks)</h4>
+            <div class="bars">
+              <div style="height:30%"></div><div style="height:48%"></div><div style="height:42%"></div><div style="height:60%"></div><div style="height:72%"></div><div style="height:65%"></div><div style="height:85%"></div><div style="height:95%"></div>
+            </div>
+            <div class="bars-x"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+          </div>
+          <div class="chart-card">
+            <h4>Average Rating Breakdown</h4>
+            <div class="donut"></div>
+            <div class="legend">
+              <span><i style="background:var(--forest)"></i> 5★</span>
+              <span><i style="background:var(--green)"></i> 4★</span>
+              <span><i style="background:var(--earth)"></i> 3★</span>
+              <span><i style="background:var(--warm)"></i> ≤2★</span>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <thead><tr><th>User</th><th>Role</th><th>Joined</th><th>Bookings</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Anand R.</td><td>Host</td><td>Mar 2024</td><td>128</td><td><span class="pill green">Active</span></td></tr>
+              <tr><td>Priya S.</td><td>Guest</td><td>Jan 2025</td><td>14</td><td><span class="pill green">Active</span></td></tr>
+              <tr><td>Ramesh K.</td><td>Host</td><td>Jul 2023</td><td>56</td><td><span class="pill amber">Review</span></td></tr>
+              <tr><td>Neha M.</td><td>Guest</td><td>Apr 2026</td><td>2</td><td><span class="pill red">Suspended</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- REPORTS -->
+<section style="background:var(--beige)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Insights</span>
+      <h2>Reports & Analytics</h2>
+      <p>Deep dive into occupancy, revenue and traveler trends.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="stat"><div class="label">Occupancy</div><div class="num">81%</div><div class="delta">+5% vs Q1</div></div>
+      <div class="stat"><div class="label">Avg. Stay</div><div class="num">2.7 nts</div><div class="delta">+0.3</div></div>
+      <div class="stat"><div class="label">Repeat Guests</div><div class="num">34%</div><div class="delta">+8%</div></div>
+      <div class="stat"><div class="label">Cancel Rate</div><div class="num">4.1%</div><div class="delta down">-1.2%</div></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:26px">
+      <div class="chart-card">
+        <h4>Revenue by Region (₹L)</h4>
+        <div class="bars">
+          <div style="height:80%"></div><div style="height:65%"></div><div style="height:90%"></div><div style="height:50%"></div><div style="height:72%"></div><div style="height:60%"></div>
+        </div>
+        <div class="bars-x"><span>Coorg</span><span>Nashik</span><span>Ooty</span><span>Wayanad</span><span>Munnar</span><span>Sikkim</span></div>
+      </div>
+      <div class="chart-card">
+        <h4>Popular Locations</h4>
+        <div class="table-wrap" style="background:transparent;padding:0">
+          <table>
+            <thead><tr><th>#</th><th>Region</th><th>Bookings</th><th>Growth</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Coorg</td><td>3,210</td><td><span class="pill green">+24%</span></td></tr>
+              <tr><td>2</td><td>Nashik</td><td>2,840</td><td><span class="pill green">+18%</span></td></tr>
+              <tr><td>3</td><td>Ooty</td><td>2,512</td><td><span class="pill green">+14%</span></td></tr>
+              <tr><td>4</td><td>Munnar</td><td>2,108</td><td><span class="pill amber">+6%</span></td></tr>
+              <tr><td>5</td><td>Sikkim</td><td>1,640</td><td><span class="pill green">+31%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- NOTIFICATIONS -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Stay informed</span>
+      <h2>Notifications</h2>
+      <p>Real-time updates on bookings, payments and host activity.</p>
+    </div>
+    <div class="grid" style="gap:14px;max-width:760px;margin:0 auto">
+      <div class="notif"><div class="icon"><i class="fa-solid fa-check"></i></div><div><h4>Booking Confirmed</h4><p>Your stay at Greenleaf Organic (12–15 Jul) is confirmed.</p></div><small>2 min ago</small></div>
+      <div class="notif"><div class="icon"><i class="fa-solid fa-credit-card"></i></div><div><h4>Payment Successful</h4><p>₹21,870 paid via Visa •••• 4242. Receipt emailed.</p></div><small>3 min ago</small></div>
+      <div class="notif warn"><div class="icon"><i class="fa-solid fa-clock"></i></div><div><h4>Check-in Reminder</h4><p>Your trip starts in 21 days. Pack warm layers for Sakleshpur.</p></div><small>1 hr ago</small></div>
+      <div class="notif err"><div class="icon"><i class="fa-solid fa-xmark"></i></div><div><h4>Booking Cancelled</h4><p>Cattle Creek (22–24 Jan) was cancelled. Refund initiated.</p></div><small>Yesterday</small></div>
+    </div>
+  </div>
+</section>
+<!-- HOST CTA -->
+<section id="about">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <span class="eyebrow" style="color:#A5D6A7">Become a Host</span>
+        <h2>List your farm. Welcome the world.</h2>
+        <p>Join 1,800+ farm hosts earning sustainable income while sharing rural life with thoughtful travelers.</p>
+        <button class="btn btn-white">Start Hosting <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="img"></div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff"><i class="fa-solid fa-leaf" style="background:var(--green)"></i> FarmNest</div>
+        <p style="margin-top:14px;font-size:.9rem;line-height:1.7">Premium farm stay marketplace celebrating sustainable agritourism across India. Stay close to the land — and the people who tend it.</p>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#farms">Farm Stays</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#hosts">Become a Host</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Trust & Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Bengaluru, India</li>
+          <li><i class="fa-solid fa-phone"></i> +91 80 4567 1234</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@farmnest.app</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 FarmNest Agritourism Pvt. Ltd. · Crafted with 🌱 for the countryside.</div>
+  </div>
+</footer>
+<script>
+  const farms = [
+    {n:"Greenleaf Organic Farmhouse",l:"Sakleshpur, Karnataka",p:6400,r:4.9,b:"Superhost",i:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900"},
+    {n:"Sunrise Vineyard Estate",l:"Nashik, Maharashtra",p:7800,r:4.8,b:"Eco Certified",i:"https://images.unsplash.com/photo-1505159940484-eb2b9f2588e2?w=900"},
+    {n:"Honeycomb Hills Retreat",l:"Coorg, Karnataka",p:5400,r:4.7,b:"New",i:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=900"},
+    {n:"Cattle Creek Ranch",l:"Wayanad, Kerala",p:4900,r:4.6,b:"Family",i:"https://images.unsplash.com/photo-1444858345736-ec0efa1cec4e?w=900"},
+    {n:"Misty Meadows Cottage",l:"Munnar, Kerala",p:8200,r:4.9,b:"Luxury",i:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"},
+    {n:"Saffron Fields Haveli",l:"Pahalgam, Kashmir",p:9600,r:4.8,b:"Heritage",i:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900"}
+  ];
+  const card = f => `<article class="farm-card">
+      <div class="img" style="background-image:url('${f.i}')">
+        <span class="badge">${f.b}</span>
+        <div class="heart"><i class="fa-regular fa-heart"></i></div>
+      </div>
+      <div class="farm-body">
+        <h3>${f.n}</h3>
+        <div class="farm-loc"><i class="fa-solid fa-location-dot"></i> ${f.l}</div>
+        <div class="stars">★ ${f.r} <span>(${(Math.random()*300+80)|0} reviews)</span></div>
+        <div class="farm-meta">
+          <div class="price">₹${f.p.toLocaleString()} <small>/ night</small></div>
+          <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem">Book Now</button>
+        </div>
+      </div>
+    </article>`;
+  document.getElementById('featured').innerHTML = farms.slice(0,6).map(card).join('');
+  document.getElementById('searchResults').innerHTML = farms.slice(0,4).map(card).join('');
+  const exps = [
+    {t:"Coffee Picking",d:"Plantation walk & brew",i:"https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700"},
+    {t:"Vineyard Dinner",d:"Sunset tasting menu",i:"https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=700"},
+    {t:"Cattle Care",d:"Morning milking session",i:"https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700"},
+    {t:"Sunrise Trek",d:"Guided hilltop hike",i:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700"}
+  ];
+  document.getElementById('experiencesGrid').innerHTML = exps.map(e=>`
+    <div class="exp-card"><div class="img" style="background-image:url('${e.i}')"></div><div class="info"><h3>${e.t}</h3><p>${e.d}</p></div></div>
+  `).join('');
+  const reviews = [
+    {n:"Priya S.",d:"Stayed at Greenleaf · Jun 2026",r:5,t:"Absolute paradise. The organic breakfast was the best meal I've had in months and the coffee walk was magical.",a:"https://i.pravatar.cc/100?img=47",imgs:["https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=200","https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=200"]},
+    {n:"Rohan K.",d:"Stayed at Sunrise Vineyard · May 2026",r:5,t:"Hosts felt like family by day two. Highly recommend the sunset wine tasting on the hill deck.",a:"https://i.pravatar.cc/100?img=12",imgs:["https://images.unsplash.com/photo-1505159940484-eb2b9f2588e2?w=200"]},
+    {n:"Meera J.",d:"Stayed at Honeycomb Hills · Apr 2026",r:4,t:"Cozy, quiet and beautifully kept. Loved the bonfire nights — kids are still talking about it.",a:"https://i.pravatar.cc/100?img=32",imgs:["https://images.unsplash.com/photo-1500076656116-558758c991c1?w=200","https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=200"]}
+  ];
+  document.querySelector('#reviews').innerHTML = reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-head">
+        <div class="avatar" style="background-image:url('${r.a}')"></div>
+        <div><h4>${r.n}</h4><p>${r.d}</p></div>
+      </div>
+      <div class="stars">${"★".repeat(r.r)}${"☆".repeat(5-r.r)}</div>
+      <p style="margin-top:10px;color:var(--muted);font-size:.95rem">"${r.t}"</p>
+      <div class="review-imgs">${r.imgs.map(i=>`<div style="background-image:url('${i}')"></div>`).join('')}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.pay').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.pay').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  }));
+</script>
+</body>
+</html>
+
+Created
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FarmNest — Premium Farm Stay Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --forest:#1B5E20; --green:#4CAF50; --light-green:#A5D6A7;
+    --olive:#7A8450; --earth:#8D6E63; --warm:#BCAAA4;
+    --beige:#F5F5DC; --cream:#FAF8EF; --white:#FFFFFF;
+    --ink:#1F2A24; --muted:#6B7A6E;
+    --line:rgba(27,94,32,0.12);
+    --shadow:0 10px 30px rgba(27,94,32,0.08);
+    --shadow-lg:0 20px 60px rgba(27,94,32,0.15);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--forest);font-weight:700}
+  h2{font-size:2.2rem;margin-bottom:.5rem}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px}
+  section{padding:70px 0}
+  .section-head{text-align:center;margin-bottom:44px}
+  .section-head p{color:var(--muted);max-width:600px;margin:8px auto 0}
+  .eyebrow{display:inline-block;color:var(--green);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.75rem;margin-bottom:8px}
+  /* PAGES */
+  .page{display:none;animation:fade .35s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1240px;margin:0 auto;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:800;font-size:1.4rem;color:var(--forest);cursor:pointer}
+  .logo i{background:var(--forest);color:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1rem}
+  .nav ul{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+  .nav ul a{padding:8px 14px;border-radius:999px;font-weight:500;font-size:.92rem;color:var(--ink);transition:.2s;cursor:pointer}
+  .nav ul a:hover{background:var(--beige);color:var(--forest)}
+  .nav ul a.active{background:var(--forest);color:#fff}
+  .nav-cta{display:flex;gap:8px}
+  .btn{border:none;cursor:pointer;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.9rem;transition:.25s;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+  .btn-ghost{background:transparent;color:var(--forest)}
+  .btn-ghost:hover{background:var(--beige)}
+  .btn-primary{background:var(--forest);color:#fff}
+  .btn-primary:hover{background:#0e3d12;transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-outline{background:transparent;border:1.5px solid var(--forest);color:var(--forest)}
+  .btn-outline:hover{background:var(--forest);color:#fff}
+  .btn-white{background:#fff;color:var(--forest)}
+  .hamburger{display:none;background:none;border:none;font-size:1.4rem;color:var(--forest);cursor:pointer}
+  /* HERO */
+  .hero{position:relative;min-height:90vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80') center/cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(27,94,32,.78),rgba(27,94,32,.25) 60%,rgba(0,0,0,.25));z-index:-1}
+  .hero-content{max-width:760px;padding:60px 0}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin-bottom:18px}
+  .hero p{font-size:1.15rem;opacity:.95;max-width:560px;margin-bottom:36px}
+  /* SEARCH BOX */
+  .search-box{background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:10px;box-shadow:var(--shadow-lg);align-items:end}
+  .search-field{padding:8px 14px;border-radius:12px;transition:.2s}
+  .search-field:hover{background:var(--beige)}
+  .search-field label{display:block;font-size:.7rem;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+  .search-field input,.search-field select{border:none;background:transparent;width:100%;outline:none;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .search-box .btn-primary{height:54px;padding:0 26px;border-radius:14px}
+  /* SUB-HEADER (for inner pages) */
+  .subhead{background:linear-gradient(120deg,var(--forest),#2E7D32);color:#fff;padding:60px 0 50px}
+  .subhead h1{color:#fff;font-size:2.6rem;margin-bottom:6px}
+  .subhead p{opacity:.88;max-width:600px}
+  .crumb{font-size:.85rem;opacity:.8;margin-bottom:10px}
+  .crumb a{cursor:pointer}.crumb a:hover{text-decoration:underline}
+  /* CARDS */
+  .grid{display:grid;gap:24px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .farm-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;border:1px solid var(--line);cursor:pointer}
+  .farm-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .farm-card .img{height:220px;background-size:cover;background-position:center;position:relative}
+  .badge{position:absolute;top:14px;left:14px;background:rgba(76,175,80,.95);color:#fff;font-size:.72rem;font-weight:600;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+  .heart{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--earth)}
+  .farm-body{padding:20px}
+  .farm-body h3{font-size:1.2rem;margin-bottom:4px}
+  .farm-loc{color:var(--muted);font-size:.88rem;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .farm-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .price{color:var(--forest);font-weight:700;font-size:1.1rem}
+  .price small{color:var(--muted);font-weight:400;font-size:.8rem}
+  .stars{color:#f4a934;font-size:.85rem}
+  .stars span{color:var(--muted);margin-left:4px}
+  /* FILTER */
+  .search-layout{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start}
+  .filter-panel{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:sticky;top:90px}
+  .filter-panel h4{margin-bottom:14px;font-size:1rem;color:var(--forest)}
+  .filter-group{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .filter-group:last-child{border:none;margin-bottom:0;padding-bottom:0}
+  .filter-group input[type=text],.filter-group input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;font-family:inherit}
+  .check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.9rem;color:var(--muted);cursor:pointer}
+  .check input{accent-color:var(--forest)}
+  .range{width:100%;accent-color:var(--green)}
+  /* FARM DETAILS */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px;border-radius:var(--radius);overflow:hidden;margin-bottom:30px}
+  .gallery div{background-size:cover;background-position:center}
+  .gallery div:first-child{grid-row:span 2}
+  .details-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+  .amenities{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+  .amenity{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:.95rem}
+  .amenity i{color:var(--green);width:24px}
+  .booking-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-lg);position:sticky;top:90px;border:1px solid var(--line)}
+  .booking-card .price-row{display:flex;justify-content:space-between;margin:10px 0;color:var(--muted)}
+  .booking-card .total{font-weight:700;color:var(--ink);font-size:1.1rem;padding-top:12px;border-top:1px solid var(--line)}
+  .booking-card .btn{width:100%;justify-content:center;margin-top:10px}
+  /* CALENDAR */
+  .cal{background:var(--beige);border-radius:14px;padding:16px;margin-top:16px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .cal-grid div{text-align:center;padding:8px 0;border-radius:8px;font-size:.85rem;background:#fff}
+  .cal-grid .booked{background:#e0e0e0;color:#999;text-decoration:line-through}
+  .cal-grid .sel{background:var(--forest);color:#fff;font-weight:600}
+  .cal-grid .head{background:transparent;font-weight:700;color:var(--forest)}
+  .mapbox{height:240px;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200') center/cover;border-radius:var(--radius);position:relative;margin-top:20px;display:grid;place-items:center}
+  .map-pin{background:#fff;padding:12px 18px;border-radius:999px;font-weight:600;color:var(--forest);box-shadow:var(--shadow-lg)}
+  .map-pin i{color:#e53935;margin-right:6px}
+  /* BOOKING FLOW */
+  .stepper{display:flex;justify-content:space-between;background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:30px;flex-wrap:wrap;gap:10px}
+  .step{flex:1;text-align:center;min-width:110px}
+  .step .circle{width:44px;height:44px;border-radius:50%;background:var(--beige);color:var(--muted);display:grid;place-items:center;margin:0 auto 8px;font-weight:700}
+  .step.active .circle{background:var(--forest);color:#fff}
+  .step.done .circle{background:var(--green);color:#fff}
+  .step p{font-size:.85rem;color:var(--muted);font-weight:500}
+  .step.active p{color:var(--forest);font-weight:600}
+  .checkout{display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+  .checkout-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .checkout-card h3{margin-bottom:18px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .field{display:flex;flex-direction:column}
+  .field label{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .field input,.field textarea,.field select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;outline:none;background:#fff}
+  .field input:focus,.field textarea:focus{border-color:var(--green)}
+  .summary-row{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted)}
+  .summary-row.total{border-top:1px solid var(--line);margin-top:12px;padding-top:14px;color:var(--ink);font-weight:700;font-size:1.1rem}
+  /* PAYMENT */
+  .pay-methods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .pay{background:#fff;border:2px solid var(--line);padding:18px 12px;border-radius:14px;text-align:center;cursor:pointer;transition:.2s}
+  .pay i{font-size:1.5rem;color:var(--forest);margin-bottom:8px;display:block}
+  .pay p{font-size:.85rem;font-weight:600}
+  .pay.active{border-color:var(--green);background:#F1F8E9}
+  /* REVIEWS */
+  .review-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .review-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .avatar{width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center;flex-shrink:0}
+  .review-head h4{font-size:1rem;color:var(--ink);font-family:'Inter'}
+  .review-head p{font-size:.8rem;color:var(--muted)}
+  .review-imgs{display:flex;gap:8px;margin-top:12px}
+  .review-imgs div{width:70px;height:70px;border-radius:10px;background-size:cover;background-position:center}
+  /* DASHBOARDS */
+  .dash{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:240px 1fr;min-height:560px}
+  .dash-side{background:var(--forest);color:#fff;padding:28px 20px}
+  .dash-side h4{color:#fff;font-size:.9rem;margin-bottom:18px;opacity:.7;font-family:'Inter';font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .dash-side ul{list-style:none}
+  .dash-side li{padding:12px 14px;border-radius:10px;margin-bottom:4px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:.95rem;transition:.2s}
+  .dash-side li:hover,.dash-side li.active{background:rgba(255,255,255,.12)}
+  .dash-side li i{width:18px}
+  .dash-main{padding:30px}
+  .dash-main h3{margin-bottom:20px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:linear-gradient(135deg,#fff,var(--cream));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat .label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .stat .num{font-size:1.7rem;font-weight:700;color:var(--forest);margin:6px 0;font-family:'Playfair Display'}
+  .stat .delta{font-size:.8rem;color:var(--green);font-weight:600}
+  .stat .delta.down{color:#c62828}
+  .table-wrap{background:var(--cream);border-radius:14px;padding:18px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{text-align:left;padding:12px;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+  td{padding:14px 12px;border-bottom:1px solid var(--line)}
+  .pill{padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+  .pill.green{background:#E8F5E9;color:var(--forest)}
+  .pill.amber{background:#FFF3E0;color:#E65100}
+  .pill.red{background:#FFEBEE;color:#c62828}
+  .chart-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .chart-card h4{margin-bottom:14px;font-family:'Inter';color:var(--ink);font-size:1rem;font-weight:600}
+  .bars{display:flex;align-items:end;gap:10px;height:180px;padding-top:10px;border-bottom:1px solid var(--line)}
+  .bars div{flex:1;background:linear-gradient(180deg,var(--green),var(--forest));border-radius:8px 8px 0 0;transition:.3s}
+  .bars div:hover{transform:scaleY(1.04)}
+  .bars-x{display:flex;gap:10px;margin-top:8px}
+  .bars-x span{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+  .donut{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--forest) 0 45%,var(--green) 45% 75%,var(--earth) 75% 90%,var(--warm) 90% 100%);position:relative;margin:0 auto}
+  .donut::after{content:"4.8";position:absolute;inset:30px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:var(--forest);font-family:'Playfair Display'}
+  .legend{display:flex;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  /* NOTIFICATIONS */
+  .notif{display:flex;gap:14px;background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);border-left:4px solid var(--green);align-items:center}
+  .notif.warn{border-color:#FFA000}.notif.err{border-color:#c62828}
+  .notif .icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#E8F5E9;color:var(--forest);font-size:1.1rem;flex-shrink:0}
+  .notif.warn .icon{background:#FFF3E0;color:#E65100}
+  .notif.err .icon{background:#FFEBEE;color:#c62828}
+  .notif h4{font-family:'Inter';font-size:.98rem;color:var(--ink);margin-bottom:2px}
+  .notif p{font-size:.85rem;color:var(--muted)}
+  .notif small{margin-left:auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
+  /* EXPERIENCES */
+  .exp-card{position:relative;height:300px;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+  .exp-card .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:.5s}
+  .exp-card:hover .img{transform:scale(1.06)}
+  .exp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.78))}
+  .exp-card .info{position:absolute;left:20px;bottom:20px;right:20px;color:#fff;z-index:2}
+  .exp-card .info h3{color:#fff;font-size:1.4rem;margin-bottom:4px}
+  .exp-card .info p{font-size:.85rem;opacity:.9}
+  /* CTA */
+  .cta{background:linear-gradient(120deg,var(--forest),#2E7D32);color:#fff;border-radius:24px;padding:60px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+  .cta h2{color:#fff;font-size:2.2rem;margin-bottom:14px}
+  .cta p{opacity:.9;margin-bottom:24px}
+  .cta .img{height:280px;border-radius:18px;background:url('https://images.unsplash.com/photo-1500076656116-558758c991c1?w=900') center/cover}
+  /* AUTH */
+  .auth-wrap{min-height:calc(100vh - 80px);display:grid;grid-template-columns:1fr 1fr;background:var(--beige)}
+  .auth-art{background:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200') center/cover;position:relative}
+  .auth-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,94,32,.3),rgba(27,94,32,.7))}
+  .auth-art .quote{position:absolute;bottom:40px;left:40px;right:40px;color:#fff;z-index:2}
+  .auth-art .quote h2{color:#fff;font-size:2rem;margin-bottom:8px}
+  .auth-form{display:flex;align-items:center;justify-content:center;padding:60px 40px}
+  .auth-card{width:100%;max-width:420px;background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow-lg)}
+  .auth-card h2{margin-bottom:6px}
+  .auth-card .sub{color:var(--muted);margin-bottom:22px;font-size:.92rem}
+  .auth-card .field{margin-bottom:14px}
+  .auth-card .btn{width:100%;justify-content:center;margin-top:8px}
+  .auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:18px 0}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .socials-auth{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .soc-btn{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:1rem;color:var(--ink)}
+  .soc-btn:hover{background:var(--cream)}
+  .auth-foot{text-align:center;margin-top:18px;font-size:.88rem;color:var(--muted)}
+  .auth-foot a{color:var(--forest);font-weight:600;cursor:pointer}
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow)}
+  .contact-info{padding:20px;background:linear-gradient(160deg,var(--forest),#2E7D32);color:#fff;border-radius:14px}
+  .contact-info h3{color:#fff;margin-bottom:12px}
+  .contact-info p{opacity:.9;font-size:.9rem;margin-bottom:24px}
+  .contact-info .ci{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+  .contact-info .ci i{margin-top:4px;color:var(--light-green)}
+  /* CONFIRMATION */
+  .confirm{max-width:680px;margin:0 auto;background:#fff;border-radius:var(--radius);padding:50px;text-align:center;box-shadow:var(--shadow-lg)}
+  .confirm .tick{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--forest));margin:0 auto 22px;display:grid;place-items:center;color:#fff;font-size:2.4rem;box-shadow:0 10px 30px rgba(76,175,80,.35)}
+  .confirm h2{margin-bottom:8px}
+  .conf-box{background:var(--beige);border-radius:14px;padding:22px;margin:26px 0;text-align:left}
+  .conf-row{display:flex;justify-content:space-between;padding:8px 0;font-size:.95rem}
+  .conf-row strong{color:var(--forest)}
+  /* HOST LIST */
+  .host-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:center;padding:28px;transition:.3s}
+  .host-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .host-card .av{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center;margin:0 auto 14px;border:4px solid var(--beige)}
+  .host-card h4{font-family:'Playfair Display';color:var(--forest);font-size:1.2rem}
+  .host-card .loc{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+  .host-card .meta{display:flex;justify-content:center;gap:18px;margin-top:14px;color:var(--muted);font-size:.85rem}
+  .host-card .meta strong{display:block;color:var(--ink);font-size:1.05rem;font-family:'Playfair Display'}
+  /* FOOTER */
+  footer{background:#0F2A12;color:#cdd6cf;padding:60px 0 30px;margin-top:60px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer h4{color:#fff;font-family:'Inter';font-size:1rem;margin-bottom:18px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:10px;font-size:.9rem}
+  footer a{color:#cdd6cf;cursor:pointer;transition:.2s}
+  footer a:hover{color:var(--light-green)}
+  .socials{display:flex;gap:10px;margin-top:14px}
+  .socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff}
+  .socials a:hover{background:var(--green)}
+  .copy{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:.85rem;color:#9aa89e}
+  /* RESPONSIVE */
+  @media(max-width:980px){
+    .nav ul,.nav-cta{display:none}
+    .nav ul.open{display:flex;flex-direction:column;width:100%;position:absolute;top:64px;left:0;background:#fff;padding:14px;border-bottom:1px solid var(--line)}
+    .nav-cta.open{display:flex;width:100%;padding:0 14px 14px;background:#fff}
+    .nav-inner{flex-wrap:wrap;position:relative}
+    .hamburger{display:block;margin-left:auto}
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+    .search-box{grid-template-columns:1fr 1fr}
+    .search-layout,.details-layout,.checkout,.cta,.foot-grid,.contact-grid,.auth-wrap{grid-template-columns:1fr}
+    .auth-art{display:none}
+    .dash{grid-template-columns:1fr}
+    .dash-side{display:flex;overflow-x:auto;gap:8px;padding:14px}
+    .dash-side ul{display:flex;gap:6px}
+    .dash-side h4{display:none}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .pay-methods{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px}
+    .gallery div:first-child{grid-row:span 1;grid-column:span 2}
+    .cta{padding:40px 24px}
+  }
+  @media(max-width:560px){
+    .grid-3,.grid-4,.grid-2{grid-template-columns:1fr}
+    h2{font-size:1.7rem}
+    section{padding:54px 0}
+    .confirm,.checkout-card,.auth-card{padding:26px}
+  }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo" data-go="home"><i class="fa-solid fa-leaf"></i> FarmNest</div>
+    <ul id="navList">
+      <li><a data-go="home">Home</a></li>
+      <li><a data-go="farms">Farm Stays</a></li>
+      <li><a data-go="experiences">Experiences</a></li>
+      <li><a data-go="hosts">Hosts</a></li>
+      <li><a data-go="about">About</a></li>
+      <li><a data-go="contact">Contact</a></li>
+      <li><a data-go="dashboard">Dashboard</a></li>
+      <li><a data-go="host-dashboard">Host</a></li>
+      <li><a data-go="admin">Admin</a></li>
+      <li><a data-go="notifications">Alerts</a></li>
+    </ul>
+    <div class="nav-cta" id="navCta">
+      <button class="btn btn-ghost" data-go="login">Login</button>
+      <button class="btn btn-primary" data-go="register">Register</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+<!-- =================== HOME =================== -->
+<div class="page active" id="page-home">
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow" style="color:#A5D6A7">Welcome to FarmNest</span>
+      <h1>Experience Nature<br/>Like Never Before</h1>
+      <p>Discover authentic farm stays, organic living, and unforgettable countryside experiences across 200+ handpicked properties.</p>
+      <div class="search-box">
+        <div class="search-field"><label><i class="fa-solid fa-location-dot"></i> Location</label><input type="text" placeholder="Where to?" value="Coorg, Karnataka"/></div>
+        <div class="search-field"><label><i class="fa-regular fa-calendar"></i> Check-in</label><input type="date" value="2026-07-12"/></div>
+        <div class="search-field"><label><i class="fa-regular fa-calendar"></i> Check-out</label><input type="date" value="2026-07-15"/></div>
+        <div class="search-field"><label><i class="fa-solid fa-user-group"></i> Guests</label><select><option>2 Adults</option><option>3 Adults</option><option>Family of 4</option></select></div>
+        <button class="btn btn-primary" data-go="search"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      </div>
+    </div>
+  </header>
+  <section>
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Handpicked</span><h2>Featured Farm Stays</h2><p>Curated countryside escapes celebrating sustainable agriculture and warm hospitality.</p></div>
+      <div class="grid grid-3" id="featured"></div>
+      <div style="text-align:center;margin-top:30px"><button class="btn btn-outline" data-go="farms">View All Farms <i class="fa-solid fa-arrow-right"></i></button></div>
+    </div>
+  </section>
+  <section style="background:var(--beige)">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Live the land</span><h2>Authentic Farm Experiences</h2><p>From sunrise milking to vineyard dinners — immerse yourself in rural rhythms.</p></div>
+      <div class="grid grid-4" id="expHome"></div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Loved by guests</span><h2>What Travelers Say</h2></div>
+      <div class="grid grid-3" id="reviewsHome"></div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow" style="color:#A5D6A7">Become a Host</span>
+          <h2>List your farm. Welcome the world.</h2>
+          <p>Join 1,800+ farm hosts earning sustainable income while sharing rural life with thoughtful travelers.</p>
+          <button class="btn btn-white" data-go="host-dashboard">Start Hosting <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="img"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== FARMS (SEARCH+FILTER) =================== -->
+<div class="page" id="page-farms">
+  <div class="subhead">
+    <div class="container">
+      <div class="crumb"><a data-go="home">Home</a> / Farm Stays</div>
+      <h1>All Farm Stays</h1>
+      <p>Browse the full catalogue of organic, eco-certified farm retreats.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="search-layout">
+        <aside class="filter-panel">
+          <h4>Filters</h4>
+          <div class="filter-group">
+            <label style="font-size:.8rem;color:var(--muted);font-weight:600">Location</label>
+            <input type="text" placeholder="City, region…" value="Western Ghats" style="margin-top:6px"/>
+          </div>
+          <div class="filter-group">
+            <label style="font-size:.8rem;color:var(--muted);font-weight:600">Dates</label>
+            <input type="date" style="margin-top:6px"/><input type="date" style="margin-top:8px"/>
+          </div>
+          <div class="filter-group">
+            <h4>Budget (per night)</h4>
+            <input type="range" min="500" max="20000" value="8000" class="range"/>
+            <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px"><span>₹500</span><span>₹20,000</span></div>
+          </div>
+          <div class="filter-group">
+            <h4>Amenities</h4>
+            <label class="check"><input type="checkbox" checked> Wi-Fi</label>
+            <label class="check"><input type="checkbox" checked> Organic meals</label>
+            <label class="check"><input type="checkbox"> Pet friendly</label>
+            <label class="check"><input type="checkbox"> Pool</label>
+            <label class="check"><input type="checkbox"> Bonfire</label>
+          </div>
+          <div class="filter-group">
+            <h4>Ratings</h4>
+            <label class="check"><input type="radio" name="r" checked> 4.5 & above</label>
+            <label class="check"><input type="radio" name="r"> 4.0 & above</label>
+            <label class="check"><input type="radio" name="r"> 3.5 & above</label>
+          </div>
+          <div class="filter-group">
+            <h4>Farm Activities</h4>
+            <label class="check"><input type="checkbox" checked> Organic farming</label>
+            <label class="check"><input type="checkbox"> Horse riding</label>
+            <label class="check"><input type="checkbox" checked> Cattle care</label>
+            <label class="check"><input type="checkbox"> Vineyard tour</label>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Apply Filters</button>
+        </aside>
+        <div class="grid grid-2" id="allFarms"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== SEARCH RESULTS (alias) =================== -->
+<div class="page" id="page-search">
+  <div class="subhead">
+    <div class="container">
+      <div class="crumb"><a data-go="home">Home</a> / Search Results</div>
+      <h1>Search Results</h1>
+      <p>Showing stays near "Coorg, Karnataka" · 12–15 July · 2 Adults</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="search-layout">
+        <aside class="filter-panel">
+          <h4>Refine</h4>
+          <div class="filter-group"><label style="font-size:.8rem;color:var(--muted);font-weight:600">Location</label><input type="text" value="Coorg" style="margin-top:6px"/></div>
+          <div class="filter-group"><h4>Budget</h4><input type="range" min="500" max="20000" value="9000" class="range"/></div>
+          <div class="filter-group"><h4>Amenities</h4>
+            <label class="check"><input type="checkbox" checked> Organic meals</label>
+            <label class="check"><input type="checkbox"> Pool</label>
+            <label class="check"><input type="checkbox" checked> Bonfire</label>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Apply</button>
+        </aside>
+        <div class="grid grid-2" id="searchResults"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== FARM DETAILS =================== -->
+<div class="page" id="page-details">
+  <div class="subhead">
+    <div class="container">
+      <div class="crumb"><a data-go="home">Home</a> / <a data-go="farms">Farm Stays</a> / Greenleaf Organic</div>
+      <h1>Greenleaf Organic Farmhouse</h1>
+      <p>Sakleshpur, Karnataka · ★ 4.9 (286 reviews) · Hosted by Anand & Meera</p>
+    </div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="gallery">
+        <div style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800')"></div>
+      </div>
+      <div class="details-layout">
+        <div>
+          <h3 style="margin-bottom:8px">A working coffee estate with 4 cottages</h3>
+          <p style="color:var(--muted)">Wake up to misty plantations, pluck your own coffee cherries, and dine on farm-to-table organic meals. Set across 22 acres of biodiverse land in the Western Ghats, Greenleaf blends sustainable farming with quiet luxury.</p>
+          <h3 style="margin-top:30px;font-size:1.3rem">Amenities</h3>
+          <div class="amenities">
+            <div class="amenity"><i class="fa-solid fa-wifi"></i> Free High-Speed Wi-Fi</div>
+            <div class="amenity"><i class="fa-solid fa-mug-hot"></i> Organic Breakfast Included</div>
+            <div class="amenity"><i class="fa-solid fa-fire"></i> Bonfire Nights</div>
+            <div class="amenity"><i class="fa-solid fa-water-ladder"></i> Natural Spring Pool</div>
+            <div class="amenity"><i class="fa-solid fa-tree"></i> Plantation Walks</div>
+            <div class="amenity"><i class="fa-solid fa-paw"></i> Pet Friendly</div>
+          </div>
+          <h3 style="margin-top:20px;font-size:1.3rem">Activities</h3>
+          <p style="color:var(--muted);margin-top:6px">Coffee picking · Cattle feeding · Pottery workshop · Sunrise trek · Star gazing · Cooking class</p>
+          <h3 style="margin-top:24px;font-size:1.3rem">Policies</h3>
+          <p style="color:var(--muted);margin-top:6px">Check-in 1:00 PM · Check-out 11:00 AM · Free cancellation up to 7 days before · No smoking indoors</p>
+          <h3 style="margin-top:24px;font-size:1.3rem">Reviews</h3>
+          <div class="grid grid-2" style="margin-top:14px" id="detailsReviews"></div>
+          <div class="mapbox"><div class="map-pin"><i class="fa-solid fa-location-dot"></i> Sakleshpur, KA</div></div>
+        </div>
+        <aside>
+          <div class="booking-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div><span style="font-size:1.6rem;font-weight:700;color:var(--forest);font-family:'Playfair Display'">₹6,400</span> <small style="color:var(--muted)">/ night</small></div>
+              <div class="stars">★ 4.9 <span>(286)</span></div>
+            </div>
+            <div style="border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden">
+              <div style="display:grid;grid-template-columns:1fr 1fr">
+                <div style="padding:12px;border-right:1px solid var(--line)"><label style="font-size:.7rem;color:var(--muted);font-weight:700">CHECK-IN</label><div>12 Jul 2026</div></div>
+                <div style="padding:12px"><label style="font-size:.7rem;color:var(--muted);font-weight:700">CHECK-OUT</label><div>15 Jul 2026</div></div>
+              </div>
+              <div style="padding:12px;border-top:1px solid var(--line)"><label style="font-size:.7rem;color:var(--muted);font-weight:700">GUESTS</label><div>2 Adults · 1 Child</div></div>
+            </div>
+            <div class="price-row" style="margin-top:14px"><span>₹6,400 × 3 nights</span><span>₹19,200</span></div>
+            <div class="price-row"><span>Service fee</span><span>₹950</span></div>
+            <div class="price-row"><span>Taxes</span><span>₹1,720</span></div>
+            <div class="price-row total"><span>Total</span><span>₹21,870</span></div>
+            <button class="btn btn-primary" data-go="booking">Book Now</button>
+            <button class="btn btn-outline"><i class="fa-regular fa-heart"></i> Save</button>
+            <div class="cal">
+              <strong style="color:var(--forest);font-size:.9rem">July 2026</strong>
+              <div class="cal-grid">
+                <div class="head">S</div><div class="head">M</div><div class="head">T</div><div class="head">W</div><div class="head">T</div><div class="head">F</div><div class="head">S</div>
+                <div></div><div></div><div></div><div>1</div><div>2</div><div class="booked">3</div><div class="booked">4</div>
+                <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+                <div class="sel">12</div><div class="sel">13</div><div class="sel">14</div><div>15</div><div>16</div><div class="booked">17</div><div class="booked">18</div>
+                <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== EXPERIENCES =================== -->
+<div class="page" id="page-experiences">
+  <div class="subhead">
+    <div class="container"><div class="crumb"><a data-go="home">Home</a> / Experiences</div><h1>Farm Experiences</h1><p>Hands-on rural adventures, curated by our hosts.</p></div>
+  </div>
+  <section><div class="container"><div class="grid grid-3" id="expGrid"></div></div></section>
+</div>
+<!-- =================== HOSTS =================== -->
+<div class="page" id="page-hosts">
+  <div class="subhead">
+    <div class="container"><div class="crumb"><a data-go="home">Home</a> / Hosts</div><h1>Meet Our Hosts</h1><p>The stewards of land, story and hospitality behind every FarmNest stay.</p></div>
+  </div>
+  <section><div class="container"><div class="grid grid-4" id="hostsGrid"></div></div></section>
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow" style="color:#A5D6A7">Become a Host</span>
+          <h2>Share your farm with the world</h2>
+          <p>List your property, manage availability, and earn sustainably with FarmNest's host tools.</p>
+          <button class="btn btn-white" data-go="host-dashboard">Open Host Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="img"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== ABOUT =================== -->
+<div class="page" id="page-about">
+  <div class="subhead">
+    <div class="container"><div class="crumb"><a data-go="home">Home</a> / About</div><h1>About FarmNest</h1><p>Reconnecting travelers with the land — one farm stay at a time.</p></div>
+  </div>
+  <section>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2>Slow travel, rooted in soil</h2>
+          <p style="color:var(--muted);margin-top:12px">FarmNest was born from a simple idea: the best holidays smell of wet earth and woodsmoke. Since 2022, we've brought together 1,800+ farm hosts and 48,000+ travelers across India to celebrate slow, sustainable, regenerative tourism.</p>
+          <div class="stat-grid" style="margin-top:30px;grid-template-columns:repeat(3,1fr)">
+            <div class="stat"><div class="label">Farms</div><div class="num">3,420</div></div>
+            <div class="stat"><div class="label">Travelers</div><div class="num">48k+</div></div>
+            <div class="stat"><div class="label">States</div><div class="num">21</div></div>
+          </div>
+        </div>
+        <div style="height:420px;border-radius:var(--radius);background:url('https://images.unsplash.com/photo-1444858345736-ec0efa1cec4e?w=900') center/cover;box-shadow:var(--shadow-lg)"></div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--beige)">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Values</span><h2>What we stand for</h2></div>
+      <div class="grid grid-3">
+        <div class="review-card"><i class="fa-solid fa-seedling" style="font-size:1.6rem;color:var(--green)"></i><h4 style="margin:10px 0 6px;font-family:'Playfair Display';color:var(--forest)">Sustainability</h4><p style="color:var(--muted);font-size:.9rem">Every listing meets eco-tourism standards. Zero greenwash.</p></div>
+        <div class="review-card"><i class="fa-solid fa-handshake" style="font-size:1.6rem;color:var(--green)"></i><h4 style="margin:10px 0 6px;font-family:'Playfair Display';color:var(--forest)">Fair Income</h4><p style="color:var(--muted);font-size:.9rem">95% of every booking goes directly to the host family.</p></div>
+        <div class="review-card"><i class="fa-solid fa-heart" style="font-size:1.6rem;color:var(--green)"></i><h4 style="margin:10px 0 6px;font-family:'Playfair Display';color:var(--forest)">Authenticity</h4><p style="color:var(--muted);font-size:.9rem">Working farms only — no staged experiences.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== CONTACT =================== -->
+<div class="page" id="page-contact">
+  <div class="subhead">
+    <div class="container"><div class="crumb"><a data-go="home">Home</a> / Contact</div><h1>Get in Touch</h1><p>Our concierge team replies within 4 hours, 7 days a week.</p></div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Reach us anytime — we'd love to help plan your countryside escape.</p>
+          <div class="ci"><i class="fa-solid fa-location-dot"></i><div><strong>Headquarters</strong><br/><small style="opacity:.8">12 Mahatma Road, Bengaluru 560001</small></div></div>
+          <div class="ci"><i class="fa-solid fa-phone"></i><div><strong>+91 80 4567 1234</strong><br/><small style="opacity:.8">Mon–Sun, 9 AM – 9 PM</small></div></div>
+          <div class="ci"><i class="fa-solid fa-envelope"></i><div><strong>hello@farmnest.app</strong><br/><small style="opacity:.8">Replies within 4 hrs</small></div></div>
+          <div class="socials" style="margin-top:30px">
+            <a><i class="fa-brands fa-instagram"></i></a><a><i class="fa-brands fa-facebook-f"></i></a><a><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:18px">Send us a message</h3>
+          <div class="form-row"><div class="field"><label>Name</label><input type="text" placeholder="Your full name"/></div><div class="field"><label>Email</label><input type="email" placeholder="you@example.com"/></div></div>
+          <div class="form-row"><div class="field"><label>Phone</label><input type="tel" placeholder="+91"/></div><div class="field"><label>Subject</label><input type="text" placeholder="Booking enquiry"/></div></div>
+          <div class="field" style="margin-bottom:14px"><label>Message</label><textarea rows="5" placeholder="Tell us how we can help…" style="resize:vertical"></textarea></div>
+          <button class="btn btn-primary">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== LOGIN =================== -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-art"><div class="quote"><h2>Welcome back.</h2><p>Continue planning your next escape into nature.</p></div></div>
+    <div class="auth-form">
+      <div class="auth-card">
+        <h2>Login</h2>
+        <p class="sub">Sign in to manage your bookings.</p>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:6px 0 12px">
+          <label class="check" style="margin:0"><input type="checkbox"> Remember me</label>
+          <a style="color:var(--forest);font-weight:600;cursor:pointer">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary">Sign In</button>
+        <div class="auth-divider">or continue with</div>
+        <div class="socials-auth">
+          <button class="soc-btn"><i class="fa-brands fa-google" style="color:#DB4437"></i></button>
+          <button class="soc-btn"><i class="fa-brands fa-facebook-f" style="color:#1877F2"></i></button>
+          <button class="soc-btn"><i class="fa-brands fa-apple"></i></button>
+        </div>
+        <div class="auth-foot">New here? <a data-go="register">Create an account</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =================== REGISTER =================== -->
+<div class="page" id="page-register">
+  <div class="auth-wrap">
+    <div class="auth-art" style="background-image:url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200')"><div class="quote"><h2>Begin your story.</h2><p>Join 48,000+ travelers exploring rural India.</p></div></div>
+    <div class="auth-form">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="sub">Email verification will be sent after signup.</p>
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Aarav Sharma"/></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Mobile</label><input type="tel" placeholder="+91 98765 43210"/></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="At least 8 characters"/></div>
+        <label class="check" style="margin:8px 0 4px"><input type="checkbox" checked> I agree to the Terms & Privacy</label>
+        <button class="btn btn-primary">Register</button>
+        <div class="auth-divider">or sign up with</div>
+        <div class="socials-auth">
+          <button class="soc-btn"><i class="fa-brands fa-google" style="color:#DB4437"></i></button>
+          <button class="soc-btn"><i class="fa-brands fa-facebook-f" style="color:#1877F2"></i></button>
+          <button class="soc-btn"><i class="fa-brands fa-apple"></i></button>
+        </div>
+        <div class="auth-foot">Already a member? <a data-go="login">Login</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =================== BOOKING =================== -->
+<div class="page" id="page-booking">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / <a data-go="details">Details</a> / Booking</div><h1>Confirm Your Booking</h1><p>Just a few details and you're set for Sakleshpur.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="stepper">
+        <div class="step done"><div class="circle"><i class="fa-solid fa-magnifying-glass"></i></div><p>Search</p></div>
+        <div class="step done"><div class="circle"><i class="fa-solid fa-house"></i></div><p>Select Farm</p></div>
+        <div class="step done"><div class="circle"><i class="fa-solid fa-user-group"></i></div><p>Guests</p></div>
+        <div class="step active"><div class="circle">4</div><p>Confirm</p></div>
+        <div class="step"><div class="circle">5</div><p>Payment</p></div>
+        <div class="step"><div class="circle">6</div><p>Confirmation</p></div>
+      </div>
+      <div class="checkout">
+        <div class="checkout-card">
+          <h3>Guest Details</h3>
+          <div class="form-row"><div class="field"><label>Full Name</label><input type="text" value="Aarav Sharma"/></div><div class="field"><label>Email</label><input type="email" value="aarav@farmnest.app"/></div></div>
+          <div class="form-row"><div class="field"><label>Mobile</label><input type="tel" value="+91 98765 43210"/></div><div class="field"><label>Guests</label><input type="text" value="2 Adults · 1 Child"/></div></div>
+          <div class="field" style="margin-bottom:14px"><label>Special requests</label><input type="text" placeholder="Anniversary cake, vegan meals…"/></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" data-go="payment">Continue to Payment <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <aside class="checkout-card" style="background:var(--beige)">
+          <h3>Booking Summary</h3>
+          <div style="display:flex;gap:14px;margin:12px 0 18px">
+            <div style="width:90px;height:90px;border-radius:12px;background:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400') center/cover;flex-shrink:0"></div>
+            <div><strong>Greenleaf Organic</strong><p style="font-size:.85rem;color:var(--muted)">Sakleshpur, Karnataka</p><p style="font-size:.8rem;color:var(--muted);margin-top:4px">12 Jul → 15 Jul · 3 nights</p></div>
+          </div>
+          <div class="summary-row"><span>Stay (3 nights)</span><span>₹19,200</span></div>
+          <div class="summary-row"><span>Service fee</span><span>₹950</span></div>
+          <div class="summary-row"><span>Taxes & GST</span><span>₹1,720</span></div>
+          <div class="summary-row total"><span>Total</span><span>₹21,870</span></div>
+          <p style="font-size:.8rem;color:var(--muted);margin-top:14px"><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Free cancellation until 5 July 2026</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== PAYMENT =================== -->
+<div class="page" id="page-payment">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / <a data-go="booking">Booking</a> / Payment</div><h1>Secure Payment</h1><p>Choose your preferred payment method.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="stepper">
+        <div class="step done"><div class="circle"><i class="fa-solid fa-magnifying-glass"></i></div><p>Search</p></div>
+        <div class="step done"><div class="circle"><i class="fa-solid fa-house"></i></div><p>Select</p></div>
+        <div class="step done"><div class="circle"><i class="fa-solid fa-user-group"></i></div><p>Guests</p></div>
+        <div class="step done"><div class="circle"><i class="fa-solid fa-check"></i></div><p>Confirm</p></div>
+        <div class="step active"><div class="circle">5</div><p>Payment</p></div>
+        <div class="step"><div class="circle">6</div><p>Done</p></div>
+      </div>
+      <div class="checkout">
+        <div class="checkout-card">
+          <h3>Payment Method</h3>
+          <div class="pay-methods">
+            <div class="pay active"><i class="fa-regular fa-credit-card"></i><p>Credit Card</p></div>
+            <div class="pay"><i class="fa-solid fa-money-check"></i><p>Debit Card</p></div>
+            <div class="pay"><i class="fa-solid fa-mobile-screen"></i><p>UPI</p></div>
+            <div class="pay"><i class="fa-solid fa-building-columns"></i><p>Net Banking</p></div>
+            <div class="pay"><i class="fa-solid fa-wallet"></i><p>Wallet</p></div>
+          </div>
+          <div class="form-row"><div class="field" style="grid-column:span 2"><label>Card Number</label><input type="text" value="4242 4242 4242 4242"/></div></div>
+          <div class="form-row"><div class="field"><label>Cardholder Name</label><input type="text" value="Aarav Sharma"/></div><div class="field"><label>Expiry</label><input type="text" value="08/29"/></div></div>
+          <div class="form-row"><div class="field"><label>CVV</label><input type="password" value="123"/></div><div class="field"><label>Billing ZIP</label><input type="text" value="560001"/></div></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" data-go="confirmation"><i class="fa-solid fa-lock"></i> Pay ₹21,870 Securely</button>
+          <p style="font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center"><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> 256-bit SSL secured · PCI DSS compliant</p>
+        </div>
+        <aside class="checkout-card" style="background:var(--beige)">
+          <h3>Order Total</h3>
+          <div class="summary-row"><span>Stay</span><span>₹19,200</span></div>
+          <div class="summary-row"><span>Service fee</span><span>₹950</span></div>
+          <div class="summary-row"><span>Taxes</span><span>₹1,720</span></div>
+          <div class="summary-row total"><span>Total</span><span>₹21,870</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== CONFIRMATION =================== -->
+<div class="page" id="page-confirmation">
+  <section>
+    <div class="container">
+      <div class="confirm">
+        <div class="tick"><i class="fa-solid fa-check"></i></div>
+        <h2>Booking Confirmed!</h2>
+        <p style="color:var(--muted)">A confirmation email and itinerary have been sent to <strong>aarav@farmnest.app</strong>.</p>
+        <div class="conf-box">
+          <div class="conf-row"><span>Booking ID</span><strong>#FN-2026-08412</strong></div>
+          <div class="conf-row"><span>Property</span><strong>Greenleaf Organic Farmhouse</strong></div>
+          <div class="conf-row"><span>Location</span><strong>Sakleshpur, Karnataka</strong></div>
+          <div class="conf-row"><span>Check-in</span><strong>12 Jul 2026, 1:00 PM</strong></div>
+          <div class="conf-row"><span>Check-out</span><strong>15 Jul 2026, 11:00 AM</strong></div>
+          <div class="conf-row"><span>Guests</span><strong>2 Adults · 1 Child</strong></div>
+          <div class="conf-row"><span>Total Paid</span><strong style="color:var(--forest)">₹21,870</strong></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" data-go="dashboard">View My Bookings</button>
+          <button class="btn btn-outline" data-go="home">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== USER DASHBOARD =================== -->
+<div class="page" id="page-dashboard">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / Dashboard</div><h1>Guest Dashboard</h1><p>Manage bookings, saved farms and reviews from one calm place.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="dash">
+        <aside class="dash-side">
+          <h4>Menu</h4>
+          <ul>
+            <li class="active"><i class="fa-solid fa-suitcase"></i> My Bookings</li>
+            <li><i class="fa-regular fa-heart"></i> Saved Farms</li>
+            <li><i class="fa-regular fa-star"></i> Reviews</li>
+            <li data-go="notifications"><i class="fa-regular fa-bell"></i> Notifications</li>
+            <li><i class="fa-regular fa-user"></i> Profile</li>
+          </ul>
+        </aside>
+        <div class="dash-main">
+          <h3>My Bookings</h3>
+          <div class="stat-grid">
+            <div class="stat"><div class="label">Upcoming</div><div class="num">2</div><div class="delta">Next in 21 days</div></div>
+            <div class="stat"><div class="label">Completed</div><div class="num">14</div><div class="delta">+3 this year</div></div>
+            <div class="stat"><div class="label">Saved Farms</div><div class="num">9</div><div class="delta">2 new</div></div>
+            <div class="stat"><div class="label">Reward Points</div><div class="num">1,240</div><div class="delta">Gold tier</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Farm</th><th>Location</th><th>Dates</th><th>Guests</th><th>Status</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Greenleaf Organic</td><td>Sakleshpur</td><td>12–15 Jul</td><td>3</td><td><span class="pill green">Confirmed</span></td><td>₹21,870</td></tr>
+                <tr><td>Sunrise Vineyard</td><td>Nashik</td><td>02–04 Aug</td><td>2</td><td><span class="pill amber">Pending</span></td><td>₹14,200</td></tr>
+                <tr><td>Honeycomb Hills</td><td>Coorg</td><td>10–13 Mar</td><td>4</td><td><span class="pill green">Completed</span></td><td>₹32,500</td></tr>
+                <tr><td>Cattle Creek</td><td>Wayanad</td><td>22–24 Jan</td><td>2</td><td><span class="pill red">Cancelled</span></td><td>₹—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== HOST DASHBOARD =================== -->
+<div class="page" id="page-host-dashboard">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / Host Dashboard</div><h1>Host Dashboard</h1><p>List, manage and grow your farm stay business.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="dash">
+        <aside class="dash-side">
+          <h4>Host Tools</h4>
+          <ul>
+            <li class="active"><i class="fa-solid fa-chart-line"></i> Overview</li>
+            <li><i class="fa-solid fa-plus"></i> Add Farm</li>
+            <li><i class="fa-regular fa-pen-to-square"></i> Edit Farm</li>
+            <li><i class="fa-regular fa-calendar"></i> Availability</li>
+            <li><i class="fa-solid fa-envelope-open-text"></i> Booking Requests</li>
+            <li><i class="fa-solid fa-indian-rupee-sign"></i> Revenue</li>
+          </ul>
+        </aside>
+        <div class="dash-main">
+          <h3>Revenue Overview</h3>
+          <div class="stat-grid">
+            <div class="stat"><div class="label">This month</div><div class="num">₹2.4L</div><div class="delta">+18% MoM</div></div>
+            <div class="stat"><div class="label">Bookings</div><div class="num">42</div><div class="delta">+6 this week</div></div>
+            <div class="stat"><div class="label">Occupancy</div><div class="num">76%</div><div class="delta">+4%</div></div>
+            <div class="stat"><div class="label">Avg. Rating</div><div class="num">4.8</div><div class="delta">★★★★★</div></div>
+          </div>
+          <div class="grid grid-2" style="margin-top:8px">
+            <div class="chart-card">
+              <h4>Monthly Revenue (₹k)</h4>
+              <div class="bars">
+                <div style="height:40%"></div><div style="height:60%"></div><div style="height:55%"></div><div style="height:75%"></div><div style="height:65%"></div><div style="height:90%"></div><div style="height:80%"></div>
+              </div>
+              <div class="bars-x"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+            </div>
+            <div class="chart-card">
+              <h4>Booking Requests</h4>
+              <div class="table-wrap" style="background:transparent;padding:0">
+                <table>
+                  <thead><tr><th>Guest</th><th>Dates</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Riya Mehta</td><td>14–16 Jul</td><td><span class="pill amber">Pending</span></td></tr>
+                    <tr><td>Karan Singh</td><td>20–22 Jul</td><td><span class="pill green">Approved</span></td></tr>
+                    <tr><td>Ishita Roy</td><td>28–30 Jul</td><td><span class="pill amber">Pending</span></td></tr>
+                    <tr><td>Vikram J.</td><td>02–04 Aug</td><td><span class="pill green">Approved</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== ADMIN DASHBOARD =================== -->
+<div class="page" id="page-admin">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / Admin</div><h1>Admin Dashboard</h1><p>Monitor users, listings, bookings and platform health.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="dash">
+        <aside class="dash-side">
+          <h4>Admin</h4>
+          <ul>
+            <li class="active"><i class="fa-solid fa-gauge-high"></i> Overview</li>
+            <li><i class="fa-solid fa-users"></i> User Management</li>
+            <li><i class="fa-solid fa-list"></i> Listings</li>
+            <li><i class="fa-solid fa-calendar-check"></i> Bookings</li>
+            <li><i class="fa-solid fa-chart-pie"></i> Revenue</li>
+            <li data-go="reports"><i class="fa-solid fa-file-lines"></i> Reports</li>
+          </ul>
+        </aside>
+        <div class="dash-main">
+          <h3>Platform Analytics</h3>
+          <div class="stat-grid">
+            <div class="stat"><div class="label">Total Users</div><div class="num">48,210</div><div class="delta">+1,204 this month</div></div>
+            <div class="stat"><div class="label">Active Hosts</div><div class="num">1,860</div><div class="delta">+72</div></div>
+            <div class="stat"><div class="label">Listings</div><div class="num">3,420</div><div class="delta">+96</div></div>
+            <div class="stat"><div class="label">GMV (₹Cr)</div><div class="num">12.8</div><div class="delta">+22% YoY</div></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="chart-card">
+              <h4>Bookings Trend (8 weeks)</h4>
+              <div class="bars">
+                <div style="height:30%"></div><div style="height:48%"></div><div style="height:42%"></div><div style="height:60%"></div><div style="height:72%"></div><div style="height:65%"></div><div style="height:85%"></div><div style="height:95%"></div>
+              </div>
+              <div class="bars-x"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+            </div>
+            <div class="chart-card">
+              <h4>Rating Breakdown</h4>
+              <div class="donut"></div>
+              <div class="legend">
+                <span><i style="background:var(--forest)"></i> 5★</span><span><i style="background:var(--green)"></i> 4★</span><span><i style="background:var(--earth)"></i> 3★</span><span><i style="background:var(--warm)"></i> ≤2★</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:16px">
+            <table>
+              <thead><tr><th>User</th><th>Role</th><th>Joined</th><th>Bookings</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Anand R.</td><td>Host</td><td>Mar 2024</td><td>128</td><td><span class="pill green">Active</span></td></tr>
+                <tr><td>Priya S.</td><td>Guest</td><td>Jan 2025</td><td>14</td><td><span class="pill green">Active</span></td></tr>
+                <tr><td>Ramesh K.</td><td>Host</td><td>Jul 2023</td><td>56</td><td><span class="pill amber">Review</span></td></tr>
+                <tr><td>Neha M.</td><td>Guest</td><td>Apr 2026</td><td>2</td><td><span class="pill red">Suspended</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== REPORTS =================== -->
+<div class="page" id="page-reports">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="admin">Admin</a> / Reports</div><h1>Reports & Analytics</h1><p>Deep dive into occupancy, revenue and traveler trends.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Occupancy</div><div class="num">81%</div><div class="delta">+5% vs Q1</div></div>
+        <div class="stat"><div class="label">Avg. Stay</div><div class="num">2.7 nts</div><div class="delta">+0.3</div></div>
+        <div class="stat"><div class="label">Repeat Guests</div><div class="num">34%</div><div class="delta">+8%</div></div>
+        <div class="stat"><div class="label">Cancel Rate</div><div class="num">4.1%</div><div class="delta down">-1.2%</div></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:26px">
+        <div class="chart-card">
+          <h4>Revenue by Region (₹L)</h4>
+          <div class="bars">
+            <div style="height:80%"></div><div style="height:65%"></div><div style="height:90%"></div><div style="height:50%"></div><div style="height:72%"></div><div style="height:60%"></div>
+          </div>
+          <div class="bars-x"><span>Coorg</span><span>Nashik</span><span>Ooty</span><span>Wayanad</span><span>Munnar</span><span>Sikkim</span></div>
+        </div>
+        <div class="chart-card">
+          <h4>Popular Locations</h4>
+          <div class="table-wrap" style="background:transparent;padding:0">
+            <table>
+              <thead><tr><th>#</th><th>Region</th><th>Bookings</th><th>Growth</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Coorg</td><td>3,210</td><td><span class="pill green">+24%</span></td></tr>
+                <tr><td>2</td><td>Nashik</td><td>2,840</td><td><span class="pill green">+18%</span></td></tr>
+                <tr><td>3</td><td>Ooty</td><td>2,512</td><td><span class="pill green">+14%</span></td></tr>
+                <tr><td>4</td><td>Munnar</td><td>2,108</td><td><span class="pill amber">+6%</span></td></tr>
+                <tr><td>5</td><td>Sikkim</td><td>1,640</td><td><span class="pill green">+31%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- =================== NOTIFICATIONS =================== -->
+<div class="page" id="page-notifications">
+  <div class="subhead"><div class="container"><div class="crumb"><a data-go="home">Home</a> / Notifications</div><h1>Notifications</h1><p>Real-time updates on bookings, payments and host activity.</p></div></div>
+  <section>
+    <div class="container">
+      <div class="grid" style="gap:14px;max-width:760px;margin:0 auto">
+        <div class="notif"><div class="icon"><i class="fa-solid fa-check"></i></div><div><h4>Booking Confirmed</h4><p>Your stay at Greenleaf Organic (12–15 Jul) is confirmed.</p></div><small>2 min ago</small></div>
+        <div class="notif"><div class="icon"><i class="fa-solid fa-credit-card"></i></div><div><h4>Payment Successful</h4><p>₹21,870 paid via Visa •••• 4242. Receipt emailed.</p></div><small>3 min ago</small></div>
+        <div class="notif warn"><div class="icon"><i class="fa-solid fa-clock"></i></div><div><h4>Check-in Reminder</h4><p>Your trip starts in 21 days. Pack warm layers for Sakleshpur.</p></div><small>1 hr ago</small></div>
+        <div class="notif"><div class="icon"><i class="fa-solid fa-star"></i></div><div><h4>Review Request</h4><p>How was Honeycomb Hills? Share your experience.</p></div><small>3 hr ago</small></div>
+        <div class="notif err"><div class="icon"><i class="fa-solid fa-xmark"></i></div><div><h4>Booking Cancelled</h4><p>Cattle Creek (22–24 Jan) was cancelled. Refund initiated.</p></div><small>Yesterday</small></div>
+        <div class="notif warn"><div class="icon"><i class="fa-solid fa-tag"></i></div><div><h4>Special Offer</h4><p>20% off on weekday stays this monsoon. Code: MONSOON20</p></div><small>2 days ago</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff" data-go="home"><i class="fa-solid fa-leaf" style="background:var(--green)"></i> FarmNest</div>
+        <p style="margin-top:14px;font-size:.9rem;line-height:1.7">Premium farm stay marketplace celebrating sustainable agritourism across India.</p>
+        <div class="socials">
+          <a><i class="fa-brands fa-instagram"></i></a><a><i class="fa-brands fa-facebook-f"></i></a><a><i class="fa-brands fa-x-twitter"></i></a><a><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a data-go="farms">Farm Stays</a></li><li><a data-go="experiences">Experiences</a></li>
+        <li><a data-go="hosts">Hosts</a></li><li><a data-go="about">About Us</a></li>
+      </ul></div>
+      <div><h4>Account</h4><ul>
+        <li><a data-go="login">Login</a></li><li><a data-go="register">Register</a></li>
+        <li><a data-go="dashboard">My Dashboard</a></li><li><a data-go="notifications">Notifications</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><i class="fa-solid fa-location-dot"></i> Bengaluru, India</li>
+        <li><i class="fa-solid fa-phone"></i> +91 80 4567 1234</li>
+        <li><i class="fa-solid fa-envelope"></i> hello@farmnest.app</li>
+        <li><a data-go="contact">Contact Page →</a></li>
+      </ul></div>
+    </div>
+    <div class="copy">© 2026 FarmNest Agritourism Pvt. Ltd. · Crafted with 🌱 for the countryside.</div>
+  </div>
+</footer>
+<script>
+/* ============ DATA ============ */
+const farms = [
+  {n:"Greenleaf Organic Farmhouse",l:"Sakleshpur, Karnataka",p:6400,r:4.9,b:"Superhost",i:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900"},
+  {n:"Sunrise Vineyard Estate",l:"Nashik, Maharashtra",p:7800,r:4.8,b:"Eco Certified",i:"https://images.unsplash.com/photo-1505159940484-eb2b9f2588e2?w=900"},
+  {n:"Honeycomb Hills Retreat",l:"Coorg, Karnataka",p:5400,r:4.7,b:"New",i:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=900"},
+  {n:"Cattle Creek Ranch",l:"Wayanad, Kerala",p:4900,r:4.6,b:"Family",i:"https://images.unsplash.com/photo-1444858345736-ec0efa1cec4e?w=900"},
+  {n:"Misty Meadows Cottage",l:"Munnar, Kerala",p:8200,r:4.9,b:"Luxury",i:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"},
+  {n:"Saffron Fields Haveli",l:"Pahalgam, Kashmir",p:9600,r:4.8,b:"Heritage",i:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900"},
+  {n:"Tea Garden Bungalow",l:"Munnar, Kerala",p:7100,r:4.7,b:"Plantation",i:"https://images.unsplash.com/photo-1542010589005-d1eacc3918f2?w=900"},
+  {n:"Riverbend Organic Farm",l:"Kodaikanal, TN",p:5800,r:4.6,b:"Riverside",i:"https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=900"}
+];
+const card = f => `<article class="farm-card" data-go="details">
+  <div class="img" style="background-image:url('${f.i}')"><span class="badge">${f.b}</span><div class="heart"><i class="fa-regular fa-heart"></i></div></div>
+  <div class="farm-body">
+    <h3>${f.n}</h3>
+    <div class="farm-loc"><i class="fa-solid fa-location-dot"></i> ${f.l}</div>
+    <div class="stars">★ ${f.r} <span>(${(Math.random()*300+80)|0} reviews)</span></div>
+    <div class="farm-meta">
+      <div class="price">₹${f.p.toLocaleString()} <small>/ night</small></div>
+      <span class="btn btn-primary" style="padding:8px 16px;font-size:.85rem">Book Now</span>
+    </div>
+  </div>
+</article>`;
+const exps = [
+  {t:"Coffee Picking",d:"Plantation walk & brew",i:"https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700"},
+  {t:"Vineyard Dinner",d:"Sunset tasting menu",i:"https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=700"},
+  {t:"Cattle Care",d:"Morning milking session",i:"https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700"},
+  {t:"Sunrise Trek",d:"Guided hilltop hike",i:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700"},
+  {t:"Pottery Workshop",d:"Learn the wheel",i:"https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=700"},
+  {t:"Cooking Class",d:"Farm-to-table recipes",i:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700"}
+];
+const expCard = e => `<div class="exp-card"><div class="img" style="background-image:url('${e.i}')"></div><div class="info"><h3>${e.t}</h3><p>${e.d}</p></div></div>`;
+const reviews = [
+  {n:"Priya S.",d:"Stayed at Greenleaf · Jun 2026",r:5,t:"Absolute paradise. The organic breakfast was the best meal I've had in months and the coffee walk was magical.",a:"https://i.pravatar.cc/100?img=47",imgs:["https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=200","https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=200"]},
+  {n:"Rohan K.",d:"Stayed at Sunrise Vineyard · May 2026",r:5,t:"Hosts felt like family by day two. Highly recommend the sunset wine tasting on the hill deck.",a:"https://i.pravatar.cc/100?img=12",imgs:["https://images.unsplash.com/photo-1505159940484-eb2b9f2588e2?w=200"]},
+  {n:"Meera J.",d:"Stayed at Honeycomb Hills · Apr 2026",r:4,t:"Cozy, quiet and beautifully kept. Loved the bonfire nights — kids are still talking about it.",a:"https://i.pravatar.cc/100?img=32",imgs:["https://images.unsplash.com/photo-1500076656116-558758c991c1?w=200","https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=200"]}
+];
+const revCard = r => `<div class="review-card">
+  <div class="review-head"><div class="avatar" style="background-image:url('${r.a}')"></div><div><h4>${r.n}</h4><p>${r.d}</p></div></div>
+  <div class="stars">${"★".repeat(r.r)}${"☆".repeat(5-r.r)}</div>
+  <p style="margin-top:10px;color:var(--muted);font-size:.95rem">"${r.t}"</p>
+  <div class="review-imgs">${r.imgs.map(i=>`<div style="background-image:url('${i}')"></div>`).join('')}</div>
+</div>`;
+const hosts = [
+  {n:"Anand & Meera",l:"Sakleshpur, KA",p:4.9,b:128,a:"https://i.pravatar.cc/200?img=15"},
+  {n:"Ravi Patil",l:"Nashik, MH",p:4.8,b:96,a:"https://i.pravatar.cc/200?img=33"},
+  {n:"Kavya Nair",l:"Wayanad, KL",p:4.7,b:74,a:"https://i.pravatar.cc/200?img=45"},
+  {n:"Tashi Lama",l:"Sikkim",p:4.9,b:62,a:"https://i.pravatar.cc/200?img=51"},
+  {n:"Rohit & Asha",l:"Coorg, KA",p:4.8,b:110,a:"https://i.pravatar.cc/200?img=22"},
+  {n:"Farooq Bhat",l:"Pahalgam, JK",p:4.9,b:54,a:"https://i.pravatar.cc/200?img=68"},
+  {n:"Suman Devi",l:"Munnar, KL",p:4.7,b:88,a:"https://i.pravatar.cc/200?img=49"},
+  {n:"Vikram Singh",l:"Kodaikanal, TN",p:4.8,b:71,a:"https://i.pravatar.cc/200?img=11"}
+];
+const hostCard = h => `<div class="host-card">
+  <div class="av" style="background-image:url('${h.a}')"></div>
+  <h4>${h.n}</h4><div class="loc"><i class="fa-solid fa-location-dot"></i> ${h.l}</div>
+  <div class="stars">★ ${h.p}</div>
+  <div class="meta"><div><strong>${h.b}</strong>Bookings</div><div><strong>${h.p}</strong>Rating</div></div>
+</div>`;
+/* ============ RENDER ============ */
+document.getElementById('featured').innerHTML = farms.slice(0,6).map(card).join('');
+document.getElementById('allFarms').innerHTML = farms.map(card).join('');
+document.getElementById('searchResults').innerHTML = farms.slice(0,4).map(card).join('');
+document.getElementById('expHome').innerHTML = exps.slice(0,4).map(expCard).join('');
+document.getElementById('expGrid').innerHTML = exps.map(expCard).join('');
+document.getElementById('reviewsHome').innerHTML = reviews.map(revCard).join('');
+document.getElementById('detailsReviews').innerHTML = reviews.slice(0,2).map(revCard).join('');
+document.getElementById('hostsGrid').innerHTML = hosts.map(hostCard).join('');
+/* ============ ROUTER ============ */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if(el){el.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('#navList a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.go===page);
+  });
+  if(location.hash.replace('#','')!==page) location.hash = page;
+  document.getElementById('navList').classList.remove('open');
+  document.getElementById('navCta').classList.remove('open');
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-go]');
+  if(t){e.preventDefault(); go(t.dataset.go);}
+});
+window.addEventListener('hashchange',()=>{
+  const p = location.hash.replace('#','') || 'home';
+  if(document.getElementById('page-'+p)) go(p);
+});
+// initial route
+const init = location.hash.replace('#','') || 'home';
+if(document.getElementById('page-'+init)) go(init);
+/* payment method toggle */
+document.querySelectorAll('.pay').forEach(p=>p.addEventListener('click',()=>{
+  p.parentElement.querySelectorAll('.pay').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');
+}));
+/* mobile menu */
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navList').classList.toggle('open');
+  document.getElementById('navCta').classList.toggle('open');
+});
+</script>
+</body>
+</html>
